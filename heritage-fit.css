@@ -1,0 +1,255 @@
+/* HÉRITAGE — coque d'application : la page tient dans l'écran et ne défile jamais.
+   Seul le contenu trop long (séance, guide, historique) défile entre le haut et le menu. */
+html,html:has(body){height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+html body[data-view]{
+  --nav-gap:max(8px,calc(env(safe-area-inset-bottom) - 14px));
+  --nav-space:calc(76px + var(--nav-gap));
+  position:fixed!important;inset:0!important;width:100%!important;
+  height:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;overscroll-behavior:none!important;
+}
+
+/* Rubriques hors accueil : zone de contenu entre la barre d'état et le menu */
+html body[data-view]:not([data-view="home"]) main{
+  flex:1 1 0!important;min-height:0!important;height:auto!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  box-sizing:border-box!important;width:100%!important;margin:0 auto var(--nav-space)!important;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 12px!important;
+}
+html body[data-view]:not([data-view="home"]) main > section{flex:0 0 auto!important}
+html body[data-view]:not([data-view="home"]) main > .foot{display:none!important}
+
+/* Accueil : en-tête proportionnel, puis le calendrier remplit exactement le reste */
+html body[data-view="home"] .brand-header{
+  flex:0 0 auto!important;box-sizing:border-box!important;
+  height:clamp(118px,21dvh,245px)!important;min-height:0!important;
+  padding:calc(env(safe-area-inset-top) + 2.5dvh) 16px 8px!important;
+}
+html body[data-view="home"] .brand-header .logo{font-size:clamp(30px,5.5dvh,52px)!important}
+html body[data-view="home"] .brand-header p{margin-top:1.2dvh!important;font-size:clamp(7px,1.15dvh,10px)!important}
+html body[data-view="home"] #homePanel{
+  flex:1 1 0!important;min-height:0!important;width:100%!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;
+  margin:0 auto var(--nav-space)!important;padding:0 10px 8px!important;
+}
+html body[data-view="home"] #homePanel #homeWeek{
+  flex:1 1 0!important;min-height:0!important;height:auto!important;margin:0!important;
+  display:flex!important;flex-direction:column!important;box-sizing:border-box!important;padding:10px 8px 8px!important;
+}
+html body[data-view="home"] #homePanel #homeWeek .home-week-head{margin-bottom:6px!important}
+html body[data-view="home"] #homePanel #homeWeek .home-month-hint{display:none!important}
+html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid{
+  flex:1 1 0!important;min-height:0!important;height:auto!important;
+  grid-template-rows:none!important;grid-auto-rows:minmax(0,1fr)!important;gap:4px!important;
+}
+html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day{
+  height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;
+  padding:4px 2px!important;gap:2px!important;
+}
+@media (max-height:700px){
+  html body[data-view="home"] .brand-header p{display:none!important}
+  html body[data-view="home"] .brand-header{height:clamp(70px,13dvh,100px)!important}
+  html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day .month-day-add{display:none!important}
+  html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day .month-day-number{font-size:13px!important}
+}
+
+/* Séance : tout tient à l'écran, séries et repos sur deux onglets */
+html body[data-view="training"].session-selected main{overflow:hidden!important;padding:env(safe-area-inset-top) 12px 6px!important}
+html body[data-view="training"].session-selected #workoutPanel{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;margin:0!important;animation:none!important}
+html body[data-view="training"].session-selected #workoutPanel .session-topbar{flex:0 0 auto;margin:0 -12px!important;padding:8px 14px!important}
+html body[data-view="training"].session-selected #workoutPanel #sessionDetails{display:none!important}
+html body[data-view="training"].session-selected #exercises{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+html body[data-view="training"].session-selected #exercises .exercise-progress{flex:0 0 auto;margin:0!important;padding:6px 0!important}
+html body[data-view="training"].session-selected #exercises .exercise-track{flex:1 1 0;min-height:0;overflow-y:hidden!important;padding-bottom:0!important}
+html body[data-view="training"].session-selected #exercises .exercise-slide{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;box-sizing:border-box!important;margin:0!important;padding:8px!important;overflow:hidden!important}
+html body[data-view="training"].session-selected #exercises .exercise-slide-top{flex:0 0 auto;min-height:0!important;margin:0 0 6px!important;padding:8px 12px!important}
+html body[data-view="training"].session-selected #exercises .exercise-number{display:none!important}
+html body[data-view="training"].session-selected #exercises .exercise-title{font-size:clamp(15px,2.4dvh,20px)!important}
+.slide-tabs{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.slide-tabs button{min-height:34px;border:1px solid rgba(177,199,226,.24);border-radius:9px;background:transparent;color:#aebdd0;font-size:11px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.slide-tabs button.active{background:#f4f7fb;color:#061329}
+.slide-panel{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.exercise-slide[data-tab="sets"] .slide-panel-rest,.exercise-slide[data-tab="rest"] .slide-panel-sets{display:none}
+.slide-panel-rest{display:flex;flex-direction:column;justify-content:center}
+html body[data-view="training"].session-selected #exercises .entry-sets{margin:0!important}
+html body[data-view="training"].session-selected #exercises .entry-sets th,html body[data-view="training"].session-selected #exercises .entry-sets td{padding:clamp(1px,.4dvh,6px) 3px!important}
+html body[data-view="training"].session-selected #exercises .entry-sets input:not([type="checkbox"]){height:clamp(28px,5dvh,44px)!important;min-height:0!important;padding:0 4px!important}
+html body[data-view="training"].session-selected #exercises .exercise-nav{flex:0 0 auto;margin-top:6px}
+html body[data-view="training"].session-selected #exercises .exercise-nav button{min-height:38px!important;margin:0!important}
+html body[data-view="training"].session-selected #workoutPanel #save{flex:0 0 auto;min-height:40px!important;margin:6px 0 0!important}
+/* Toutes les colonnes visibles, y compris la case « série faite » */
+html body[data-view="training"].session-selected #exercises .entry-sets{min-width:0!important;width:100%!important;table-layout:fixed!important}
+html body[data-view="training"].session-selected #exercises .entry-sets th:first-child,html body[data-view="training"].session-selected #exercises .entry-sets td:first-child{width:38px!important}
+html body[data-view="training"].session-selected #exercises .entry-sets th:last-child,html body[data-view="training"].session-selected #exercises .entry-sets td:last-child{width:34px!important;text-align:center!important}
+html body[data-view="training"].session-selected #exercises .entry-sets td:last-child input{width:20px!important;height:20px!important}
+@media (max-height:620px){
+  html body[data-view="training"].session-selected #exercises .entry-sets input:not([type="checkbox"]){height:26px!important}
+  html body[data-view="training"].session-selected #exercises .entry-sets th{font-size:9px!important}
+}
+
+/* Plus aucun défilement : pages ‹ › */
+html body[data-view]:not([data-view="home"]) main,.month-picker-sheet,.slide-panel{overflow:hidden!important}
+html body[data-view] main,html body[data-view] main.view-enter,html body[data-view] main.view-enter>*{animation:none!important}
+html body[data-view] main .card{animation:none!important}
+.hp-pager{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:auto;padding-top:8px;color:#cdd9ea;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+.hp-pager button{width:64px;height:38px;border:1px solid rgba(177,199,226,.3);border-radius:10px;background:#122440;color:#fff;font-size:22px;line-height:1}
+.hp-pager button:disabled{opacity:.3}
+html body[data-view="progression"] #dashboard{padding-bottom:0!important}
+html body[data-view="progression"] #dashboard .dashboard-note{display:none!important}
+html body[data-view="progression"] #dashboard .progress-chart{height:clamp(110px,20dvh,180px)!important}
+html body[data-view="progression"] #dashboard #progressChart{min-height:0!important}
+html body[data-view="history"] #history .entry-sets{min-width:0!important;width:100%!important;margin:4px 0!important;table-layout:fixed!important}
+html body[data-view="history"] .brand-header{display:none!important}
+/* Aperçu de séance compact */
+html body[data-view="training"] #dayPicker{margin:0!important;padding:10px!important}
+html body[data-view="training"] #dayPicker > h2{display:none!important}
+html body[data-view="training"] #sessionPreview .preview-back{margin:0!important;padding:4px 0!important;min-height:0!important}
+html body[data-view="training"] #sessionPreview .preview-heading{margin:2px 0 6px!important;padding:0!important}
+html body[data-view="training"] #sessionPreview .preview-heading h3{margin:0!important;font-size:20px!important}
+html body[data-view="training"] #sessionPreview .preview-heading p{margin:0!important}
+html body[data-view="training"] #sessionPreview .session-preview-list{margin:0!important;gap:5px!important}
+html body[data-view="training"] #sessionPreview .session-preview-item{min-height:0!important;margin:0!important;padding:5px 8px!important}
+html body[data-view="training"] #sessionPreview .session-preview-art{display:none!important}
+html body[data-view="training"] #sessionPreview .session-preview-item{grid-template-columns:1fr!important}
+html body[data-view="training"] #sessionPreview .preview-start{margin:8px 0 0!important;min-height:40px!important}
+.month-picker-overlay{z-index:2147483647!important}
+/* L'attribut hidden doit vraiment masquer (les styles forçaient l'affichage) */
+html body[data-view] #dayPicker #days[hidden],html body[data-view] #dayPicker #sessionPreview[hidden]{display:none!important}
+html body .month-picker-overlay .month-picker-sheet [hidden][hidden][hidden]{display:none!important}
+html body[data-view="history"] #history .history-edit-item{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+@media (max-height:700px){
+  html body .month-picker-overlay .month-picker-sheet{padding:10px!important;max-height:100dvh!important}
+  html body .month-picker-sheet .month-picker-copy h2{font-size:19px!important;margin:0!important}
+  html body .month-picker-sheet .month-picker-copy p,html body .month-picker-sheet .month-picker-copy span{margin:0!important;font-size:9px!important}
+  html body .month-picker-sheet .month-picker-intro,html body .month-picker-sheet .month-running-toggle-copy small{display:none!important}
+  html body .month-picker-sheet .month-session-options{gap:5px!important;margin:6px 0!important}
+  html body .month-picker-sheet .month-session-option{min-height:38px!important;padding:4px 8px!important}
+  html body .month-picker-sheet .month-running-toggle,html body .month-picker-sheet .month-day-history-button{min-height:36px!important;padding:6px 10px!important;margin:4px 0!important}
+  html body .month-picker-sheet .month-picker-footer{margin:2px 0 0!important;padding:2px 0!important}
+  html body[data-view="history"] #history .history-edit-grid{margin:4px 0!important;gap:4px!important}
+  html body[data-view="history"] #history .history input:not([type="checkbox"]),html body[data-view="history"] #history .history select{height:30px!important;padding:2px 5px!important;font-size:12px!important}
+  html body[data-view="history"] #history textarea{height:34px!important;min-height:0!important;padding:5px!important}
+  html body[data-view="history"] #history .history-edit-item{margin:0!important;padding:5px!important;gap:2px!important}
+  html body[data-view="history"] #history .entry-sets th,html body[data-view="history"] #history .entry-sets td{padding:1px 2px!important}
+  html body[data-view="history"] #history .add-set,html body[data-view="history"] #history .history-actions button{min-height:30px!important;padding:4px!important;margin:3px 0!important}
+  html body[data-view="history"] main #historyPanel{padding:8px!important;margin:0!important}
+  html body[data-view="history"] main #historyPanel > h2,html body[data-view="history"] main > .foot{display:none!important}
+}
+/* Aucun glissement vertical, même élastique ; le balayage entre exercices reste possible */
+html,html body,html body main,html body .month-picker-overlay{touch-action:pan-x!important}
+
+/* Programmes */
+html body[data-view="training"] #dayPicker #days{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important}
+html body[data-view="training"] #dayPicker #days > .day{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;width:100%!important;min-height:58px!important;height:auto!important;margin:0!important;padding:10px 16px!important;text-align:left!important}
+html body[data-view="training"] #days .day strong{font-size:17px}
+html body[data-view="training"] #days .day small{font-size:11px;opacity:.7;font-weight:500}
+html body[data-view="training"] #dayPicker #days > .day.is-current{border-color:#f4f7fb!important;box-shadow:inset 3px 0 0 #f4f7fb}
+.program-heading h3{margin:0;font-size:24px}.program-heading p{margin:2px 0 4px;font-size:12px;opacity:.65}
+.week-chips{flex:0 0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding-top:6px}
+.week-chips button{min-height:30px;border:1px solid rgba(177,199,226,.24);border-radius:8px;background:transparent;color:#aebdd0;font-weight:800;font-size:11px}
+.week-chips button.active{background:#f4f7fb;color:#061329}
+.program-target{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 10px;margin:0 2px 4px;font-size:11px;color:#aebdd0}
+.program-target strong{font-size:14px;color:#fff;width:100%}
+.program-target .program-memo{color:#e4c98f;font-weight:700}
+.program-target em{width:100%;font-size:10px}
+html body[data-view="training"] #dayPicker > h2{display:block!important;margin:0 0 10px!important}
+@media (max-height:700px){
+  .program-target{gap:0 8px;font-size:10px;margin-bottom:1px}
+  .program-target strong{width:auto;font-size:12px}
+  .program-target em{display:none}
+  .week-chips{padding-top:3px}.week-chips button{min-height:24px}
+  html body[data-view="training"].session-selected #exercises .exercise-progress{padding:2px 0!important}
+  html body[data-view="training"].session-selected #exercises .exercise-slide{padding:5px!important}
+  html body[data-view="training"].session-selected #exercises .exercise-slide-top{padding:4px 10px!important;margin-bottom:3px!important}
+  html body[data-view="training"].session-selected #exercises .exercise-title{font-size:13px!important;line-height:1.15!important}
+  html body[data-view="training"].session-selected #exercises .slide-tabs button{min-height:28px}
+  html body[data-view="training"].session-selected #exercises .slide-tabs{margin-bottom:3px}
+  html body[data-view="training"].session-selected #exercises .exercise-nav button,html body[data-view="training"].session-selected #workoutPanel #save{min-height:32px!important}
+  html body[data-view="training"].session-selected #exercises .entry-sets input:not([type="checkbox"]){height:26px!important}
+  html body[data-view="training"].session-selected #exercises .entry-sets th,html body[data-view="training"].session-selected #exercises .entry-sets td{padding:1px 2px!important}
+}
+
+/* Menu au plus près du bas, et page étirée sur tout l'écran (app installée) */
+html body[data-view] nav.app-nav{bottom:max(8px,calc(env(safe-area-inset-bottom) - 14px))!important}
+html.screen-stretch,html.screen-stretch:has(body){height:var(--screen-height)!important}
+html.screen-stretch body[data-view]{bottom:auto!important;height:var(--screen-height)!important;max-height:none!important}
+html.screen-stretch body[data-view] nav.app-nav{top:calc(var(--screen-height) - 70px - max(8px,calc(env(safe-area-inset-bottom) - 14px)))!important;bottom:auto!important}
+html.screen-stretch .month-picker-overlay{bottom:auto!important;height:var(--screen-height)!important}
+/* « Valider la séance » uniquement sur le dernier exercice */
+html body[data-view="training"].session-selected #workoutPanel #save[hidden]{display:none!important}
+
+/* Bannière photo : affichée en entier, sous la barre d'état */
+html body[data-view="home"] .brand-header{height:auto!important;min-height:0!important;padding:calc(env(safe-area-inset-top) + 8px) 0 0!important;border:0!important;background:#01162b!important}
+html body .brand-header:before,html body .brand-header:after{display:none!important}
+.brand-banner,.programs-banner{display:block;width:100%;height:auto}
+.brand-banner{max-width:760px;margin:0 auto}
+.programs-banner{aspect-ratio:3/1;border-radius:10px;margin:0 0 10px}
+.programs-banner[hidden]{display:none}
+
+.backup-box{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.backup-box button{width:100%;margin:0!important}
+.backup-box p{margin:0;font-size:11px;text-align:center}
+.backup-box button[hidden]{display:none!important}
+html body[data-view] nav.app-nav .nav-item.backup-alert{position:relative}
+.nav-item.backup-alert:after{content:"";position:absolute;top:6px;right:22%;width:9px;height:9px;border-radius:50%;background:#e8344e}
+
+/* Cartes programme : titre à gauche, avancement à droite */
+html body[data-view="training"] #dayPicker #days > .day.program-card{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+.program-pct{color:#45d66b;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Valeurs de la semaine précédente : proposées, pas saisies */
+html body[data-view] #exercises .entry-sets input.suggested::placeholder{color:#8fa6c6!important;-webkit-text-fill-color:#8fa6c6!important;opacity:.6!important;font-style:italic;font-weight:600}
+
+/* Dans un programme : grande flèche retour, liste épurée en grands titres */
+html body[data-view="training"] #dayPicker:has(.program-heading){background:none!important;border:0!important;box-shadow:none!important}
+html body[data-view="training"] #dayPicker:has(.program-heading) > h2{display:none!important}
+html body[data-view="training"] #dayPicker #days:has(.program-heading){gap:0!important}
+html body[data-view="training"] #dayPicker #days .program-heading{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+html body[data-view="training"] #dayPicker #days .program-heading h3{margin:0;font-size:30px;line-height:1.1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
+html body[data-view="training"] #dayPicker #days .program-back{flex:0 0 56px;width:56px;height:56px;padding:0 0 6px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(244,247,251,.35);background:rgba(255,255,255,.08);color:#fff;font-size:40px;line-height:1}
+html body[data-view="training"] #dayPicker #days .program-back:active{background:rgba(255,255,255,.24);transform:scale(.96)}
+html body[data-view="training"] #dayPicker #days > .day.program-session{position:relative;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;min-height:64px!important;padding:0 40px 0 6px!important;background:none!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important}
+html body[data-view="training"] #dayPicker #days > .day.program-session:active{background:rgba(255,255,255,.07)!important}
+html body[data-view="training"] #dayPicker #days > .day.program-session strong{font-size:25px!important;letter-spacing:.08em}
+html body[data-view="training"] #dayPicker #days > .day.program-session small{font-size:12px!important;white-space:nowrap}
+html body[data-view="training"] #dayPicker #days > .day.program-session::after{content:"›";position:absolute;right:12px;top:50%;transform:translateY(-54%);font-size:28px;color:#91a1bc}
+@media(min-height:700px){html body[data-view="training"] #dayPicker #days > .day.program-session{min-height:92px!important}html body[data-view="training"] #dayPicker #days > .day.program-session strong{font-size:30px!important}}
+
+/* Choix de la séance du jour : grandes cases avec la silhouette des muscles travaillés */
+html body .month-picker-sheet .month-picker-intro{display:none!important}
+html body .month-picker-sheet .month-session-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:10px 0!important}
+html body .month-picker-sheet .month-session-option{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:108px!important;padding:8px 4px!important;border-radius:18px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+html body .month-picker-sheet .month-session-option.is-selected{border:2px solid #fff!important;background:rgba(255,255,255,.14)!important}
+html body .month-picker-sheet .month-session-option > :not(.month-option-icon):not(.month-option-copy){display:none!important}
+html body .month-picker-sheet .month-session-option .month-option-copy{text-align:center!important;min-width:0;flex:0 0 auto!important}
+html body .month-picker-sheet .month-session-option .month-option-icon{flex:0 0 auto!important;width:56px!important;height:62px!important;background:none!important;border:0!important;display:grid!important;place-items:center;color:#f4f7fb}
+html body .month-picker-sheet .month-option-icon svg{width:50px;height:62px}
+html body .month-picker-sheet .month-session-options .month-session-option.is-custom{grid-column:1/-1;flex-direction:row!important;min-height:48px!important}
+html body .month-picker-sheet .month-session-option.is-custom .month-option-icon{width:28px!important;height:28px!important;font-size:22px}
+@media(max-height:700px){
+ html body .month-picker-sheet .month-session-options{gap:5px!important;margin:6px 0!important}
+ html body .month-picker-sheet .month-session-option{min-height:64px!important;padding:3px!important;gap:2px!important;border-radius:12px!important}
+ html body .month-picker-sheet .month-session-option .month-option-icon{width:36px!important;height:40px!important}
+ html body .month-picker-sheet .month-option-icon svg{width:32px;height:40px}
+ html body .month-picker-sheet .month-session-options .month-session-option.is-custom{min-height:32px!important}
+}
+
+/* Portrait uniquement : iOS ignore le verrouillage du manifest, on masque donc l'app en paysage (téléphones).
+   min-width évite de se déclencher quand le clavier réduit la hauteur en portrait. */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:500px) and (min-width:540px){
+  html::after{content:"↻\A Tourne ton téléphone\A HÉRITAGE s’utilise en mode portrait";white-space:pre;position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;text-align:center;background:#020b18;color:#f4f7fb;font:800 20px/2 var(--font-body,system-ui);touch-action:none}
+}
+
+/* Aperçu d'une séance avant de la lancer */
+html body[data-view="training"] #dayPicker #days .preview-info{margin:0 0 4px;font-size:13px;opacity:.65}
+html body[data-view="training"] #dayPicker #days .day.preview-row{position:relative;min-height:0;width:100%;margin:0;padding:11px 0 11px 36px!important;border:0!important;border-bottom:1px solid rgba(244,247,251,.13)!important;border-radius:0!important;background:none!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;pointer-events:none}
+html body[data-view="training"] #dayPicker #days .day.preview-row[hidden]{display:none!important}
+html body[data-view="training"] #dayPicker #days .day.preview-row::before{content:attr(data-num);position:absolute;left:4px;top:50%;transform:translateY(-50%);font:800 18px var(--font-display,system-ui);opacity:.45}
+html body[data-view="training"] #dayPicker #days .day.preview-row::after{content:none}
+html body[data-view="training"] #dayPicker #days .day.preview-row strong{font-size:16px;line-height:1.2;letter-spacing:.02em;text-transform:none;white-space:normal}
+html body[data-view="training"] #dayPicker #days .day.preview-row small{margin:0;font-size:12.5px;opacity:.6;text-align:left}
+html body[data-view="training"] #dayPicker #days .preview-start{width:100%;min-height:52px;margin:14px 0 0;border:0;border-radius:14px;background:#f4f7fb;color:#071224;font:800 14px var(--font-body,system-ui);letter-spacing:.1em}
+@media(max-height:700px){html body[data-view="training"] #dayPicker #days .day.preview-row{padding-top:6px!important;padding-bottom:6px!important}html body[data-view="training"] #dayPicker #days .preview-start{min-height:44px;margin-top:8px}}
+
+html body[data-view="training"].session-selected #exercises .exercise-slide .exercise-nav{margin-top:auto;padding-top:6px}

@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#050d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HÉRITAGE">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>HÉRITAGE — Entraînement</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#151b25;--panel2:#202a39;--blue:#477cff;--text:#f4f6fa;--muted:#a0aabd;--line:#2b3545;--green:#43d49b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:23px 20px;background:#111722;border-bottom:1px solid var(--line)}.logo{font-size:28px;font-weight:950;letter-spacing:4px}.flag{display:flex;width:108px;height:4px;margin-top:9px}.flag i{flex:1}.flag i:nth-child(1){background:#244caa}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:#ed4646}header p{font-size:10px;letter-spacing:3px;color:var(--muted)}
+main{max-width:850px;margin:auto;padding:18px 14px 60px}.muted,.sub{color:var(--muted);line-height:1.55;font-size:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:15px 0}h1{font-size:25px;margin:10px 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.day,button,select,input,textarea{font:inherit}.day{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;text-align:left;font-weight:800}.day.active{border-color:var(--blue);background:#20345c}.day small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:4px}
+select,input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#0e141d;color:var(--text)}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.exercise{padding:14px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exercise strong{display:block;line-height:1.4}.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pill{background:var(--panel2);border-radius:7px;padding:6px 8px;font-size:11px;color:#dce5f5}.pill b{color:var(--muted);font-weight:500;margin-right:4px}.sets{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}.sets th,.sets td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.sets th{color:var(--muted);font-weight:600}.sets td{font-variant-numeric:tabular-nums}.set-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;margin-top:9px;color:var(--muted);font-size:12px}.check input{width:auto}.primary,.secondary{width:100%;padding:13px;border-radius:10px;margin-top:12px;font-weight:800}.primary{background:var(--blue);color:white;border:0}.secondary{background:var(--panel2);color:white;border:1px solid var(--line)}.history{padding:12px 0;border-bottom:1px solid var(--line)}.history p{white-space:pre-wrap;color:var(--muted);font-size:12px;line-height:1.5}.tech{padding:12px 0;border-top:1px solid var(--line)}.empty{color:var(--muted);font-size:13px}.foot{text-align:center;color:#687386;font-size:10px;letter-spacing:2px;margin:28px 0}
+@media(min-width:650px){.days{grid-template-columns:repeat(5,minmax(0,1fr))}.set-inputs{grid-template-columns:1fr 1fr 2fr}}
+
+/* HÉRITAGE — direction artistique premium */
+:root{color-scheme:dark;--bg:#090b0f;--panel:#12161d;--panel2:#1a2029;--blue:#c6a66a;--text:#f4f1e9;--muted:#9a9b9e;--line:#2b2c30;--green:#9ebc9e;--gold:#c6a66a}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% -18%,#25221b 0%,#111319 34%,var(--bg) 72%);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.01em}
+header{position:relative;overflow:hidden;padding:30px 22px 24px;background:linear-gradient(115deg,#17191d 0%,#101318 58%,#1d1a14 100%);border-bottom:1px solid #4a4030}
+header:after{content:"";position:absolute;right:-55px;top:-95px;width:230px;height:230px;border:1px solid rgba(198,166,106,.13);border-radius:50%;box-shadow:0 0 0 24px rgba(198,166,106,.025),0 0 0 48px rgba(198,166,106,.02);pointer-events:none}
+.logo{font-size:clamp(29px,6vw,38px);font-weight:950;letter-spacing:.19em;line-height:1.05;color:#f6f1e7;text-shadow:0 2px 18px #000}
+.flag{width:116px;height:3px;margin-top:13px;opacity:.95}
+header p{font-size:9px;letter-spacing:.34em;margin:12px 0 0;color:#b8ad99}
+main{max-width:920px;padding:26px 16px 70px}
+#today{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#b5a27e}
+h1{font-size:clamp(27px,5vw,36px);font-weight:850;letter-spacing:-.045em;margin:12px 0 6px}
+main>p.muted{max-width:640px;font-size:13px;color:#a6a6a3}
+.card{position:relative;background:linear-gradient(145deg,rgba(24,28,35,.97),rgba(16,19,25,.98));border:1px solid #303139;border-radius:17px;padding:19px;margin:17px 0;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.card h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4bd8e;margin:0 0 16px}
+.days{gap:9px}
+.day{min-height:68px;background:linear-gradient(145deg,#202630,#171c24);border:1px solid #343943;border-radius:11px;padding:13px;transition:border-color .18s,transform .18s,background .18s}
+.day:active{transform:scale(.985)}
+.day.active{border-color:#c6a66a;background:linear-gradient(145deg,#403725,#29251e);box-shadow:inset 0 0 0 1px rgba(198,166,106,.15)}
+.day small{color:#aaa69e;margin-top:6px;line-height:1.35}
+#title{font-size:21px;letter-spacing:-.025em;text-transform:uppercase;color:#f3eee3;margin-bottom:7px}
+.sub{font-size:13px;color:#a9aaa9}
+label{font-size:10px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#b6aa92;margin:15px 0 7px}
+select,input,textarea{background:#0b0e13;border:1px solid #343841;border-radius:9px;color:#f5f1e8;padding:12px;outline:none;transition:border-color .15s,box-shadow .15s}
+select:focus,input:focus,textarea:focus{border-color:#c6a66a;box-shadow:0 0 0 3px rgba(198,166,106,.12)}
+.exercise{padding:17px 0;border-top:1px solid #2b2e34}
+.exercise strong{font-size:14px;letter-spacing:.005em}
+.pill{background:#242830;border:1px solid #30343b;border-radius:6px;color:#e3ddcf;padding:6px 9px}
+.pill b{color:#b9a477}
+.sets{border-collapse:separate;border-spacing:0;border:1px solid #30343b;border-radius:9px;overflow:hidden}
+.sets th,.sets td{padding:10px 8px;border-bottom:1px solid #2b2e34}
+.sets th{background:#1d222a;color:#b9aa89;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.sets tr:last-child td{border-bottom:0}
+.set-inputs{gap:9px}
+.check{font-size:11px;letter-spacing:.02em;text-transform:none;color:#c0c0bb}
+.check input{accent-color:#c6a66a}
+.primary,.secondary{min-height:46px;border-radius:9px;letter-spacing:.09em;font-size:11px;transition:filter .15s,transform .15s}
+.primary{background:linear-gradient(135deg,#d4b77d,#aa8950);color:#17140f;box-shadow:0 7px 20px rgba(198,166,106,.13)}
+.primary:active,.secondary:active{transform:translateY(1px)}
+.primary:hover{filter:brightness(1.08)}
+.secondary{background:#20252d;border-color:#393d44;color:#ddd7c9}
+.history{padding:15px 0;border-bottom:1px solid #2b2e34}
+.history strong{font-size:13px;color:#e9dfca}
+.history p{font-size:12px;color:#a8aaa9}
+.empty{color:#85898e}
+.tech{padding:14px 0;border-top:1px solid #2b2e34}
+.tech strong{color:#e5d4b1;font-size:13px}
+.foot{margin:38px 0 10px;color:#9c8965;font-size:9px;letter-spacing:.28em}
+@media(min-width:650px){main{padding-top:34px}.card{padding:23px}.days{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:420px){header{padding:25px 18px 20px}.card{padding:15px;border-radius:14px}.sets{font-size:11px}.sets th,.sets td{padding:7px 4px}.day{padding:11px 9px}}
+
+
+/* Tableau de bord et progression */
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{padding:13px;border:1px solid #343943;border-radius:12px;background:linear-gradient(145deg,#202630,#151a21)}
+.stat-label{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#b5a27e}
+.stat-value{font-size:25px;font-weight:850;letter-spacing:-.04em;margin-top:5px;color:#f4f1e9;font-variant-numeric:tabular-nums}
+.stat-unit{font-size:11px;color:#9a9b9e;font-weight:500}
+.progress-wrap{margin-top:14px;padding:13px;border:1px solid #303139;border-radius:12px;background:#0d1015}
+.progress-chart{width:100%;height:auto;display:block;overflow:visible}
+.progress-list{display:grid;gap:8px;margin-top:12px}
+.progress-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #282c32;font-size:12px}
+.progress-row span:first-child{color:#aaa}
+.progress-row strong{color:#e8d8b8;font-variant-numeric:tabular-nums}
+.dashboard-note{font-size:11px;color:#92969c;line-height:1.5;margin:10px 0 0}
+@media(min-width:650px){.dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+
+/* Recommandations et records */
+.coach-tip{margin-top:10px;padding:11px 12px;border:1px solid rgba(198,166,106,.28);border-left:3px solid #c6a66a;border-radius:9px;background:rgba(198,166,106,.07);font-size:11px;line-height:1.5;color:#d9d2c4}
+.coach-tip strong{display:inline;color:#e8d5ad;font-size:11px}
+.record-list{display:grid;gap:8px;margin-top:10px}
+.record-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;background:#171c23;border:1px solid #30343b;border-radius:9px;font-size:11px}
+.record-item span{color:#c3c4c3}
+.record-item strong{color:#e7d2a6;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+
+/* HÉRITAGE — refonte esthétique v2 */
+:root{
+ --bg:#080a0d;--panel:#11151b;--panel2:#191f27;--gold:#d0b078;
+ --gold-soft:#8f7953;--line:rgba(208,176,120,.18);--muted:#9299a4;
+ --text:#f4f1e9;--green:#9ebc9e;
+}
+body{
+ background:
+  radial-gradient(ellipse at 82% 0%,rgba(160,125,65,.13),transparent 34rem),
+  radial-gradient(ellipse at 0% 38%,rgba(52,65,80,.12),transparent 30rem),
+  #080a0d;
+ color:var(--text);
+}
+header{
+ min-height:180px;padding:34px max(22px,calc((100vw - 920px)/2)) 27px;
+ background:linear-gradient(112deg,rgba(19,23,29,.98),rgba(12,15,20,.96) 62%,rgba(37,30,20,.92));
+ border-bottom:1px solid rgba(208,176,120,.26);
+}
+header:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(208,176,120,.045));pointer-events:none}
+header:after{right:7%;top:-125px;width:300px;height:300px;border-color:rgba(208,176,120,.17);box-shadow:0 0 0 32px rgba(208,176,120,.025),0 0 0 64px rgba(208,176,120,.018)}
+.logo{font-size:clamp(34px,7vw,46px);letter-spacing:.23em}
+header p{font-size:9px;letter-spacing:.38em;color:#c5b28d}
+main{max-width:980px;padding:30px 18px 76px}
+.hero{position:relative;padding:5px 2px 10px;margin-bottom:20px}
+.hero:after{content:"";display:block;width:52px;height:2px;margin-top:18px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-kicker{display:flex;align-items:center;gap:9px;color:#c7ae7d;font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.hero-kicker:before{content:"";width:20px;height:1px;background:var(--gold)}
+h1{font-size:clamp(31px,7vw,43px);line-height:1.04;letter-spacing:-.055em;margin:15px 0 9px}
+main>p.muted{font-size:13px;max-width:560px;color:#a6a9ad;line-height:1.7}
+#today{font-size:10px;letter-spacing:.16em;color:#c9b184}
+.card{
+ background:linear-gradient(145deg,rgba(22,27,34,.97),rgba(14,18,24,.98));
+ border:1px solid rgba(208,176,120,.16);border-radius:19px;
+ padding:21px;margin:18px 0;box-shadow:0 18px 44px rgba(0,0,0,.2);
+}
+.card h2{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.2em;color:#d9c49b;margin-bottom:19px}
+.card h2:before{content:"";width:3px;height:15px;border-radius:4px;background:var(--gold)}
+.dashboard-grid{gap:10px}
+.stat{min-height:98px;padding:15px;border-radius:13px;background:linear-gradient(145deg,#202630,#141920);border-color:rgba(208,176,120,.15)}
+.stat-label{font-size:8px;letter-spacing:.15em;color:#b9a477}
+.stat-value{font-size:clamp(24px,6vw,31px);margin-top:9px}
+.progress-wrap{border-color:rgba(208,176,120,.13);background:rgba(7,10,14,.62);padding:15px}
+.progress-wrap h3{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#e5d6b7}
+.day{min-height:76px;border-radius:13px;background:linear-gradient(145deg,#202630,#151a21);border-color:#303640}
+.day.active{border-color:var(--gold);background:linear-gradient(145deg,#423724,#242019);box-shadow:inset 0 0 0 1px rgba(208,176,120,.12),0 8px 20px rgba(0,0,0,.18)}
+.day small{font-size:10px}
+.primary,.secondary{min-height:49px;border-radius:11px;font-size:10px;letter-spacing:.14em}
+.primary{background:linear-gradient(135deg,#e0c58f,#ad8b53);box-shadow:0 9px 24px rgba(173,139,83,.17)}
+.secondary{background:linear-gradient(135deg,#242a33,#191e26);border-color:#414650}
+select,input,textarea{border-radius:11px;background:#0b0f14;border-color:#343b45}
+.exercise{padding:19px 0}
+.exercise strong{font-size:14px}
+.pill{border-radius:7px;background:#222832;border-color:#343b45}
+.sets{border-color:#343b45;border-radius:11px}
+.sets th{background:#202630}
+.coach-tip{background:linear-gradient(110deg,rgba(208,176,120,.09),rgba(208,176,120,.025));border-color:rgba(208,176,120,.22);border-left-color:var(--gold);border-radius:10px}
+.record-item{border-radius:10px;background:linear-gradient(120deg,#1d232b,#151a21);border-color:#303741}
+.history{padding:17px 0}
+.history .secondary{min-height:38px;letter-spacing:.08em}
+.foot{padding-top:18px;border-top:1px solid rgba(208,176,120,.13);font-size:8px}
+@media(min-width:700px){
+ .hero{padding-top:12px}
+ .card{padding:25px}
+ .dashboard-grid{gap:13px}
+}
+@media(max-width:420px){
+ main{padding-left:13px;padding-right:13px}
+ header{min-height:160px;padding:29px 18px 23px}
+ .card{padding:16px}
+ .stat{min-height:88px;padding:12px}
+}
+
+
+/* Navigation et expérience applicative */
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.app-nav{
+ position:fixed;z-index:50;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(520px,calc(100% - 24px));
+ display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;
+ background:rgba(17,21,27,.91);border:1px solid rgba(208,176,120,.24);
+ border-radius:20px;box-shadow:0 15px 48px rgba(0,0,0,.55);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.nav-item{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ min-height:58px;padding:7px 3px;border:0;border-radius:14px;background:transparent;
+ color:#9299a4;font-size:9px;font-weight:750;letter-spacing:.07em;
+}
+.nav-icon{font-size:21px;line-height:1;color:#a8a095}
+.nav-item.active{color:#f0d7a5;background:linear-gradient(145deg,rgba(208,176,120,.19),rgba(208,176,120,.07));box-shadow:inset 0 0 0 1px rgba(208,176,120,.12)}
+.nav-item.active .nav-icon{color:#e1c28a}
+.nav-item:active{transform:scale(.97)}
+body[data-view="training"] #calendarPanel,body[data-view="history"] #calendarPanel,body[data-view="guide"] #calendarPanel{display:none}
+body[data-view="training"]:not(.session-selected) #workoutPanel{display:none}
+body[data-view="training"] .hero,body[data-view="training"] .cycle-banner{display:none}
+body[data-view="training"].session-selected #dayPicker{display:none}
+body[data-view="home"] #workoutPanel,body[data-view="home"] #historyPanel,body[data-view="home"] #techniquesPanel,body[data-view="home"] #rulesPanel{display:none}
+body[data-view="home"] #dayPicker,body[data-view="home"] .foot{display:none}
+body[data-view="training"] #dashboard,body[data-view="training"] #historyPanel,body[data-view="training"] #techniquesPanel,body[data-view="training"] #rulesPanel{display:none}
+body[data-view="history"] #dashboard,body[data-view="history"] #dayPicker,body[data-view="history"] #workoutPanel,body[data-view="history"] #techniquesPanel,body[data-view="history"] #rulesPanel{display:none}
+body[data-view="guide"] #dashboard,body[data-view="guide"] #dayPicker,body[data-view="guide"] #workoutPanel,body[data-view="guide"] #historyPanel{display:none}
+body[data-view="training"] .hero h1{font-size:30px}
+body[data-view="history"] .hero h1,body[data-view="guide"] .hero h1{font-size:30px}
+.hero{transition:opacity .2s}
+@media(min-width:700px){
+ .app-nav{bottom:22px}
+ body{padding-bottom:110px}
+}
+@media(max-width:420px){
+ .app-nav{bottom:calc(8px + env(safe-area-inset-bottom));border-radius:18px}
+ .nav-item{min-height:54px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .card{animation:heritage-rise .42s ease both}
+ @keyframes heritage-rise{from{opacity:.7;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+
+
+/* Typographie éditoriale et lecture compacte */
+.tech{border-top:1px solid rgba(208,176,120,.12)}
+.tech summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#e5d4b1;font-size:12px;font-weight:750;padding:3px 0}
+.tech summary::-webkit-details-marker{display:none}
+.tech summary:after{content:"＋";color:#c6a66a;font-size:16px}
+.tech[open] summary:after{content:"−"}
+.tech p{max-width:62ch;padding:3px 0 2px}
+
+:root{--font-display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;--font-body:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{font-family:var(--font-body);font-size:13px;line-height:1.45;letter-spacing:0}
+.logo,h1,h2,h3,#title,.stat-value,.day{font-family:var(--font-display)}
+.logo{font-size:clamp(38px,8vw,52px);font-weight:800;letter-spacing:.13em}
+header p{font-family:var(--font-body);font-size:8px;letter-spacing:.24em}
+.hero{margin-bottom:12px;padding-bottom:2px}
+.hero-kicker{font-size:8px;letter-spacing:.18em}
+.hero h1{font-size:clamp(35px,8vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 4px}
+#today{font-size:9px;letter-spacing:.12em}
+.hero .muted{font-size:11px;line-height:1.45;max-width:390px;margin:4px 0}
+.card{padding:15px;margin:11px 0;border-radius:15px}
+.card h2{font-family:var(--font-display);font-size:17px;font-weight:700;letter-spacing:.09em;margin-bottom:12px}
+h1{font-family:var(--font-display)}
+h3{font-family:var(--font-display);font-size:16px;letter-spacing:.04em}
+.stat{min-height:78px;padding:11px}
+.stat-label{font-size:8px;letter-spacing:.1em;line-height:1.25}
+.stat-value{font-size:28px;margin-top:5px}
+.dashboard-note{font-size:9px;line-height:1.4;margin:7px 0 0}
+.progress-wrap{margin-top:10px;padding:11px}
+.progress-wrap h3{font-size:15px;margin-bottom:5px}
+label{font-size:9px;margin:10px 0 5px}
+select,input,textarea{font-family:var(--font-body);font-size:12px;padding:10px}
+.day{font-family:var(--font-display);font-size:16px;min-height:59px;padding:10px;letter-spacing:.035em}
+.day small{font-family:var(--font-body);font-size:9px;line-height:1.25;margin-top:3px}
+#title{font-family:var(--font-display);font-size:25px;letter-spacing:.015em;margin-bottom:3px}
+.sub,.muted{font-size:11px;line-height:1.45}
+.exercise{padding:12px 0}
+.exercise strong{font-family:var(--font-body);font-size:12px;font-weight:800}
+.meta{gap:5px;margin:6px 0}
+.pill{font-size:9px;padding:4px 7px}
+.sets{font-size:10px;margin:6px 0}
+.sets th,.sets td{padding:7px 5px}
+.set-inputs{gap:6px;margin-top:6px}
+.set-inputs input{min-width:0;padding:9px 7px;font-size:11px}
+.check{margin-top:6px;font-size:10px}
+.coach-tip{padding:8px 10px;font-size:10px;line-height:1.4;margin-top:7px}
+.coach-tip strong{font-size:9px;letter-spacing:.08em}
+.primary,.secondary{min-height:42px;padding:10px;font-size:10px;margin-top:9px}
+.history{padding:10px 0}
+.history strong{font-size:11px}
+.history p{font-size:10px;line-height:1.4;margin:6px 0}
+.tech{padding:9px 0}
+.tech strong{font-size:12px}
+.tech p{font-size:10px;line-height:1.4;margin:5px 0}
+.record-item{padding:8px 9px;font-size:10px}
+.app-nav{max-width:470px}
+.nav-item{font-family:var(--font-body);font-size:9px}
+.foot{font-size:8px;margin:22px 0 5px}
+@media(max-width:420px){
+ main{padding-top:19px;padding-bottom:65px}
+ .card{padding:13px;margin:9px 0}
+ .dashboard-grid{gap:7px}
+ .stat{min-height:72px;padding:9px}
+ .stat-value{font-size:25px}
+ .hero h1{font-size:38px}
+}
+
+
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.calendar-month{font-family:var(--font-display);font-size:21px;color:#ead8b4;text-transform:uppercase}
+.calendar-arrow{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#202630;color:#e8d6b2;font-size:20px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{text-align:center;color:#8f969f;font-size:9px;font-weight:800;padding:5px 0}
+.calendar-day{position:relative;min-height:42px;border:1px solid transparent;border-radius:9px;background:#171d25;color:#d9dce0;font:700 12px var(--font-body)}
+.calendar-day.outside{opacity:.25}.calendar-day.today{border-color:#8e7955}.calendar-day.selected{background:#493c27;border-color:var(--gold);color:#f4dfb8}
+.calendar-day.trained:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);position:absolute;bottom:3px;left:calc(50% - 2px)}
+.calendar-legend{font-size:10px;color:#9da2aa;margin:10px 0}
+.calendar-detail{padding:11px;border:1px solid rgba(208,176,120,.17);border-radius:10px;background:#0d1117;margin-top:8px}
+.calendar-detail strong{display:block;color:#e6d4af;font-size:12px;margin-bottom:6px}
+.calendar-session{font-size:11px;color:#c3c5c7;padding:5px 0;border-top:1px solid #282d34}
+
+/* HÉRITAGE — identité tricolore, sportive et premium */
+:root{
+ --bg:#080d15;--panel:#111a27;--panel2:#1a2636;
+ --gold:#d2b77d;--line:rgba(189,205,224,.16);
+ --muted:#a2adbb;--text:#f4f3ef;
+ --navy:#10223b;--blue:#294d78;--red:#b63b45;
+}
+body{
+ background:
+ radial-gradient(ellipse at 90% -8%,rgba(42,77,119,.28),transparent 34rem),
+ radial-gradient(ellipse at 0% 36%,rgba(173,53,65,.10),transparent 28rem),
+ #080d15;
+ color:var(--text)
+}
+header{
+ background:linear-gradient(112deg,#101d30 0%,#0d1725 58%,#1c2029 100%);
+ border-bottom:1px solid rgba(196,208,224,.19);
+}
+header:before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+ background:linear-gradient(90deg,#244c82 0 33.33%,#f0eee8 33.33% 66.66%,#b53a45 66.66%);
+ opacity:.95
+}
+header:after{border-color:rgba(210,183,125,.12);box-shadow:0 0 0 32px rgba(42,77,119,.035),0 0 0 64px rgba(182,59,69,.025)}
+.logo{letter-spacing:.15em;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+.flag{height:4px;width:126px;margin-top:15px;box-shadow:0 0 14px rgba(255,255,255,.08)}
+header p{color:#c0cad7;letter-spacing:.28em}
+.hero-kicker{color:#d4bb88}
+.hero-kicker:before{background:linear-gradient(90deg,#315c91,#f0eee8 55%,#b63b45)}
+.hero:after{background:linear-gradient(90deg,#315c91 0 33%,#eeeae2 33% 66%,#b63b45 66%)}
+#today{color:#c3d0df}
+.card{
+ background:linear-gradient(145deg,rgba(20,31,46,.98),rgba(13,21,32,.99));
+ border-color:rgba(158,180,207,.17);
+ box-shadow:0 18px 44px rgba(0,0,0,.25)
+}
+.card h2{color:#e0d4bb}
+.card h2:before{width:30px;height:3px;flex:0 0 30px;border-radius:2px;background:linear-gradient(90deg,#315c91 0 33%,#eeeae2 33% 66%,#b63b45 66%)}
+.stat{background:linear-gradient(145deg,#1d2b3e,#141e2c);border-color:rgba(154,177,205,.17)}
+.stat-label{color:#b9c9dc}
+.stat-value{color:#f5f2eb}
+.progress-wrap{background:rgba(7,13,21,.68);border-color:rgba(154,177,205,.15)}
+.progress-wrap h3{color:#e0e7ef}
+.day{background:linear-gradient(145deg,#1d2b3e,#141e2c);border-color:#34465c}
+.day.active{border-color:#d2b77d;background:linear-gradient(145deg,#263c58,#1c2b3f);box-shadow:inset 0 0 0 1px rgba(210,183,125,.13)}
+.day small{color:#aebdce}
+select,input,textarea{background:#0b1420;border-color:#344357}
+select:focus,input:focus,textarea:focus{border-color:#d2b77d;box-shadow:0 0 0 3px rgba(210,183,125,.11)}
+.pill{background:#202d3e;border-color:#344357;color:#e5e9ed}
+.pill b{color:#d2b77d}
+.sets{border-color:#344357}
+.sets th{background:#1b2a3d;color:#c4d0df}
+.sets th,.sets td{border-bottom-color:#2c3a4c}
+.primary{background:linear-gradient(110deg,#315c91 0%,#24446c 58%,#9e3944 100%);color:#fff;box-shadow:0 9px 24px rgba(36,68,108,.25);letter-spacing:.13em}
+.secondary{background:linear-gradient(135deg,#202d3e,#172333);border-color:#3b4c62;color:#e9edf2}
+.coach-tip{background:linear-gradient(110deg,rgba(49,92,145,.15),rgba(182,59,69,.07));border-color:rgba(142,168,201,.23);border-left-color:#b63b45}
+.coach-tip strong{color:#e4c98e}
+.record-item{background:linear-gradient(120deg,#1c2a3c,#141e2c);border-color:#344357}
+.record-item strong{color:#e0c48b}
+.history{border-bottom-color:#2c3a4c}
+.history strong{color:#e7eaf0}
+.tech{border-top-color:#2c3a4c}
+.tech summary{color:#dce5ef}
+.tech summary:after{color:#d2b77d}
+.calendar-month{color:#e0d1b2}
+.calendar-day{background:#172538;color:#e5eaf0}
+.calendar-day.selected{background:#293e59;border-color:#d2b77d;color:#fff}
+.calendar-day.trained:after{background:#c34b55}
+.calendar-day.today{border-color:#5478a5}
+.calendar-detail{background:#0d1724;border-color:rgba(158,180,207,.2)}
+.calendar-detail strong{color:#e2c994}
+.calendar-session{border-top-color:#2c3a4c;color:#d1d9e2}
+.calendar-legend{color:#b2bdcb}
+.app-nav{background:rgba(12,20,31,.94);border-color:rgba(158,180,207,.24)}
+.nav-item{color:#a0adbd}
+.nav-icon{color:#b6c1ce}
+.nav-item.active{color:#f1d9a5;background:linear-gradient(120deg,rgba(49,92,145,.27),rgba(182,59,69,.12));box-shadow:inset 0 0 0 1px rgba(210,183,125,.17)}
+.nav-item.active .nav-icon{color:#e0c48b}
+.foot{color:#9caec3;border-top-color:rgba(158,180,207,.17)}
+@media(prefers-reduced-motion:no-preference){
+ .card{animation:heritage-rise .38s ease both}
+}
+
+/* Logo H officiel — modèle 1 */
+.brand-header{min-height:0;display:flex;align-items:center;justify-content:center;padding:18px 20px;background:#050d2b;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-header:before,.brand-header:after{display:none}
+.brand-mark{display:block;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 5px 16px rgba(0,0,0,.22))}
+@media(min-width:650px){.brand-header{padding:20px}.brand-mark{width:96px;height:96px}}
+/* Repères de titres : tricolore horizontal */
+.card h2{gap:11px}
+.card h2:before{width:30px;height:3px;flex:0 0 30px;border-radius:2px;background:linear-gradient(90deg,#315c91 0 33%,#eeeae2 33% 66%,#b63b45 66%)}
+.hero-compact{padding:4px 2px 5px;margin:0 0 12px}
+.hero-compact h1{font-size:clamp(27px,6vw,34px);margin:5px 0 4px}
+.hero-compact #today{font-size:9px;letter-spacing:.13em}
+.hero-compact .muted{font-size:11px;margin:3px 0;color:#aeb9c8}
+.history-actions{display:flex;gap:8px;flex-wrap:wrap}
+.history-actions button{flex:1;min-width:120px}
+.history-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.history-edit-grid input,.history-edit-grid select{min-width:0}
+.history-edit-items{display:grid;gap:10px;margin:12px 0}
+.history-edit-item{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px;border:1px solid #344357;border-radius:10px;background:#0c1420}
+.history-edit-item strong{grid-column:1/-1;color:#e4d2ae;font-size:12px}
+.history-edit-item .check{grid-column:1/-1;margin:2px 0}
+.history-edit-item .check input{width:auto}
+@media(min-width:650px){.history-edit-grid{grid-template-columns:2fr 1fr 1fr}.history-edit-item{grid-template-columns:1.5fr 1fr 1fr 1.5fr auto;align-items:center}.history-edit-item strong{grid-column:auto}.history-edit-item .check{grid-column:auto}}
+.entry-sets{table-layout:fixed;min-width:440px}
+.entry-sets th,.entry-sets td{padding:5px 4px}
+.entry-sets th:first-child,.entry-sets td:first-child{width:42px}
+.entry-sets input{width:100%;min-width:0;padding:10px 5px;text-align:center;font-size:14px;border-radius:7px;background:#0b1420;border:1px solid #43536a}
+.entry-sets input:focus{outline:2px solid #c6a66a;border-color:#c6a66a}
+.entry-sets td:last-child{text-align:center}
+.entry-sets td:last-child input{width:18px;height:18px}
+.add-set{width:100%;margin-top:7px;min-height:38px}
+.exercise{overflow-x:auto}
+.rest-timer{margin:12px 0;padding:12px;border:1px solid rgba(198,166,106,.3);border-radius:12px;background:linear-gradient(120deg,#172333,#101a27)}
+.rest-timer-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rest-timer-top strong:first-child{font-size:10px;letter-spacing:.12em;color:#d9c49b}
+.rest-timer-display{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:#f3ead8}
+.rest-timer-display.finished{color:#a7d6a7}
+.rest-timer-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px}
+.rest-timer-controls input{width:72px;padding:8px 5px;text-align:center}
+.rest-timer-controls span{font-size:10px;color:var(--muted);margin-right:auto}
+.rest-timer-controls button{width:auto;min-width:62px;padding:9px 10px;margin:0;font-size:9px}
+.rest-timer-controls button:disabled{opacity:.4}
+.session-details{margin:0 0 12px;border:1px solid rgba(198,166,106,.28);border-radius:12px;background:linear-gradient(110deg,rgba(27,43,62,.82),rgba(12,19,30,.9));overflow:hidden}
+.session-details>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:11px 14px;color:#d9c49b;font-size:10px;font-weight:850;letter-spacing:.13em;list-style:none;cursor:pointer}
+.session-details>summary::-webkit-details-marker{display:none}
+.session-details>summary:after{content:"+";font-size:18px;line-height:1;color:#e5c98f}
+.session-details[open]>summary:after{content:"−"}
+.session-details-content{padding:0 14px 13px}
+.session-details-content h2{margin:3px 0 6px;font-size:19px}
+.session-details-content .sub{margin:0;color:#b7c2d0;font-size:12px;line-height:1.5}
+body[data-view="training"] #phaseInfo{display:none}
+body[data-view="training"] #workoutPanel>label[for="phase"]{display:inline-block;margin:3px 10px 10px 0;color:#d9c49b;font-size:10px;letter-spacing:.12em}
+body[data-view="training"] #phase{display:inline-block;width:auto;min-width:150px;max-width:100%;margin:0 0 10px}
+.exercise-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;gap:0;scrollbar-width:none;margin:0 -2px;padding:0 2px 8px}
+.exercise-track::-webkit-scrollbar{display:none}
+.exercise-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:14px 2px 8px;border:0;overflow:visible}
+.exercise-progress{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin:12px 0 4px}
+.exercise-count{font-size:10px;letter-spacing:.13em;color:#dfc58f;font-weight:800}
+.exercise-progress-bar{height:4px;border-radius:9px;background:#293343;overflow:hidden;grid-column:1/-1;grid-row:2}
+.exercise-progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#315c91 0%,#ffffff 50%,#b63b45 100%);transition:width .35s ease}
+.exercise-nav{display:flex;gap:6px;grid-column:1/-1;grid-row:3}
+.exercise-nav button{flex:1;width:auto;margin:0;padding:10px 8px;font-size:10px}
+.exercise-nav button:disabled{opacity:.35}
+.exercise-slide-top{display:flex;flex-direction:column;align-items:flex-start;gap:11px;margin:2px 0 18px;padding:21px 20px 23px;border:1px solid rgba(198,166,106,.48);border-left:5px solid #c6a66a;border-radius:16px;background:linear-gradient(112deg,rgba(35,55,79,.99),rgba(12,19,30,.99) 78%);box-shadow:0 12px 30px rgba(0,0,0,.26)}
+.exercise-number{display:inline-flex;align-items:center;padding:7px 12px;border-radius:8px;background:rgba(198,166,106,.18);color:#f0d59b;font-size:12px;letter-spacing:.16em;font-weight:900}
+.exercise-title{display:block;width:100%;font-size:clamp(35px,9.2vw,44px);line-height:1.06;letter-spacing:.012em;font-weight:900;color:#fff;overflow-wrap:anywhere;text-shadow:0 1px 12px rgba(255,255,255,.08)}
+.exercise-art{height:142px;border-radius:13px;margin:10px 0 12px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;background:radial-gradient(ellipse at 70% 20%,rgba(198,166,106,.24),transparent 45%),linear-gradient(130deg,#1c2d43,#0b111a 65%,#3a2029);border:1px solid rgba(198,166,106,.22)}
+.exercise-art:before{content:"";position:absolute;width:125px;height:125px;border:1px solid rgba(226,201,148,.32);border-radius:50%;right:16%;top:5px;box-shadow:0 0 0 16px rgba(226,201,148,.035),0 0 0 34px rgba(226,201,148,.025)}
+.exercise-art:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.045) 50%,transparent 70%);pointer-events:none}
+.exercise-art span{position:relative;z-index:1;font-size:9px;letter-spacing:.2em;color:#e4d2ae}
+@media(min-width:650px){.exercise-art{height:190px}.exercise-nav{grid-column:2;grid-row:1}.exercise-progress-bar{grid-column:1/-1;grid-row:2}}
+/* Accueil : cycle actuel puis calendrier */
+.cycle-banner{position:relative;overflow:hidden;margin:5px 0 13px;padding:17px 18px 15px;border:1px solid rgba(158,180,207,.2);border-radius:15px;background:linear-gradient(112deg,#172b44 0%,#101b2a 64%,#271d27 100%);box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.cycle-banner:after{content:"";position:absolute;right:-28px;top:-50px;width:145px;height:145px;border:1px solid rgba(210,183,125,.22);border-radius:50%;box-shadow:0 0 0 17px rgba(210,183,125,.035),0 0 0 35px rgba(210,183,125,.025);pointer-events:none}
+.cycle-kicker{font-size:8px;font-weight:800;letter-spacing:.22em;color:#c2cede}
+.cycle-name{font:800 clamp(30px,7vw,39px)/1 var(--font-display);letter-spacing:.055em;color:#f3e5c7;margin:7px 0 4px}
+.cycle-caption{font-size:10px;color:#b5c1cf;letter-spacing:.035em}
+.cycle-mark{display:block;margin-top:12px;font-size:7px;letter-spacing:.2em;color:#9eabc0}
+@media(min-width:700px){.cycle-banner{padding:20px 23px}}
+
+/* Repos chronométrés — réglage minutes / secondes */
+.rest-time-field{display:flex;align-items:center;gap:5px;margin:0;color:#b9a477;font-size:9px;font-weight:800;letter-spacing:.08em}
+.rest-time-field input{width:58px;min-width:0;text-align:center;font-size:14px;font-weight:800;padding:10px 5px}
+.rest-timer-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+@media(max-width:420px){.rest-time-field input{width:52px}.rest-timer-controls button{flex:1;min-width:78px}}
+
+/* HÉRITAGE — ambiance visuelle globale : profondeur, matière et contraste */
+:root{
+ --bg:#070b12;--panel:#111923;--panel2:#1a2633;
+ --line:rgba(181,157,111,.2);--gold:#d0b078;--gold-soft:#a88d5d;
+ --text:#f4f1e9;--muted:#a5adba;
+}
+html{background:#070b12}
+body{
+ position:relative;isolation:isolate;
+ background:
+  radial-gradient(ellipse 95% 38% at 50% -8%,rgba(73,91,119,.30),transparent 72%),
+  radial-gradient(ellipse 55% 42% at 100% 48%,rgba(113,87,49,.12),transparent 75%),
+  radial-gradient(ellipse 60% 45% at 0% 82%,rgba(35,67,91,.16),transparent 72%),
+  linear-gradient(180deg,#0b111a 0%,#080d14 48%,#070a10 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+ background-image:linear-gradient(rgba(210,190,150,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(210,190,150,.025) 1px,transparent 1px);
+ background-size:42px 42px;
+ mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+header{
+ background:linear-gradient(115deg,rgba(19,29,42,.97),rgba(10,16,25,.96) 58%,rgba(43,35,25,.94));
+ border-bottom:1px solid rgba(208,176,120,.3);
+ box-shadow:0 16px 42px rgba(0,0,0,.24);
+}
+header:after{
+ border-color:rgba(208,176,120,.2);
+ box-shadow:0 0 0 30px rgba(208,176,120,.035),0 0 0 62px rgba(208,176,120,.022),0 0 70px rgba(208,176,120,.06);
+}
+main{position:relative}
+.card{
+ background:linear-gradient(145deg,rgba(24,34,47,.94),rgba(13,20,29,.96));
+ border-color:rgba(179,157,119,.2);
+ box-shadow:0 18px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.025);
+ backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.stat,.record-item,.progress-wrap{
+ background:linear-gradient(145deg,rgba(34,46,61,.88),rgba(17,25,35,.94));
+ border-color:rgba(179,157,119,.18);
+}
+.day{
+ background:linear-gradient(145deg,rgba(37,51,68,.96),rgba(19,29,41,.98));
+ border-color:rgba(157,171,190,.2);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 7px 18px rgba(0,0,0,.12);
+}
+.day.active{
+ background:linear-gradient(145deg,rgba(91,72,43,.96),rgba(42,36,29,.98));
+ border-color:rgba(224,194,139,.8);
+}
+select,input,textarea{
+ background:rgba(8,14,22,.88);
+ border-color:rgba(160,173,190,.25);
+}
+.pill{background:rgba(43,54,68,.78);border-color:rgba(173,184,199,.14)}
+.app-nav{
+ background:rgba(12,19,28,.88);
+ border-color:rgba(208,176,120,.28);
+ box-shadow:0 18px 52px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.exercise-art{filter:drop-shadow(0 10px 18px rgba(0,0,0,.24))}
+@media(prefers-reduced-motion:no-preference){
+ .day,.card,.nav-item{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}
+ .day:active{transform:scale(.985)}
+}
+
+
+/* HÉRITAGE — bleu marine dominant, accents tricolores et laiton */
+:root{
+ --bg:#06101f;--panel:#101d30;--panel2:#172943;
+ --blue:#315f9f;--gold:#c6a66a;--line:rgba(128,158,196,.22);
+ --text:#f2f4f7;--muted:#a7b4c5;
+}
+body{
+ background:
+  radial-gradient(ellipse 95% 40% at 50% -8%,rgba(48,83,133,.34),transparent 72%),
+  radial-gradient(ellipse 55% 42% at 100% 48%,rgba(198,166,106,.075),transparent 75%),
+  radial-gradient(ellipse 60% 45% at 0% 82%,rgba(35,75,125,.2),transparent 72%),
+  linear-gradient(180deg,#0a1930 0%,#071326 48%,#050d19 100%);
+ background-attachment:fixed;
+}
+body:before{
+ background-image:linear-gradient(rgba(147,177,216,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(147,177,216,.025) 1px,transparent 1px);
+}
+header{
+ background:linear-gradient(115deg,rgba(19,39,67,.98),rgba(9,22,40,.97) 62%,rgba(35,43,57,.95));
+ border-bottom-color:rgba(111,151,205,.32);
+}
+header:after{border-color:rgba(133,166,208,.18);box-shadow:0 0 0 30px rgba(100,145,200,.035),0 0 0 62px rgba(100,145,200,.022),0 0 70px rgba(70,112,169,.08)}
+.card{
+ background:linear-gradient(145deg,rgba(22,39,62,.96),rgba(11,24,42,.97));
+ border-color:rgba(126,158,198,.22);
+}
+.stat,.record-item,.progress-wrap{
+ background:linear-gradient(145deg,rgba(31,52,79,.9),rgba(14,29,49,.96));
+ border-color:rgba(126,158,198,.2);
+}
+.day{background:linear-gradient(145deg,rgba(34,59,91,.97),rgba(17,35,58,.99));border-color:rgba(133,164,204,.24)}
+.day.active{background:linear-gradient(145deg,rgba(48,82,128,.98),rgba(25,48,79,.99));border-color:rgba(190,210,238,.72);box-shadow:inset 0 0 0 1px rgba(190,210,238,.12),0 8px 22px rgba(0,0,0,.22)}
+select,input,textarea{background:rgba(6,17,32,.92);border-color:rgba(126,158,198,.28)}
+select:focus,input:focus,textarea:focus{border-color:#83a9d8;box-shadow:0 0 0 3px rgba(74,119,177,.18)}
+.pill{background:rgba(35,55,80,.84);border-color:rgba(130,160,198,.18)}
+.app-nav{background:rgba(8,22,40,.92);border-color:rgba(126,158,198,.28)}
+.nav-item.active{color:#dce9fb;background:linear-gradient(145deg,rgba(65,105,158,.3),rgba(37,67,107,.16));box-shadow:inset 0 0 0 1px rgba(139,174,216,.18)}
+.nav-item.active .nav-icon{color:#a9c6ec}
+.primary{background:linear-gradient(135deg,#6f91bc,#3e6395);color:#f8fbff;box-shadow:0 9px 24px rgba(40,78,126,.25)}
+.secondary{background:linear-gradient(135deg,#233b5b,#172b45);border-color:#405a7a;color:#e4edf8}
+.card h2,.hero-kicker,#today{color:#b9cce5}
+.day small{color:#b0bfd2}
+
+
+/* Transitions immersives entre les onglets HÉRITAGE */
+@keyframes heritage-view-enter{
+  0%{opacity:0;transform:translate3d(0,30px,0) scale(.975);filter:blur(7px)}
+  65%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+}
+@keyframes heritage-section-enter{
+  0%{opacity:0;transform:translate3d(0,18px,0) scale(.985)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+main.view-enter{animation:heritage-view-enter .62s cubic-bezier(.18,.78,.2,1) both;transform-origin:50% 20%}
+main.view-enter>section,main.view-enter>.foot{animation:heritage-section-enter .52s cubic-bezier(.18,.78,.2,1) both}
+main.view-enter>section:nth-child(2){animation-delay:.045s}
+main.view-enter>section:nth-child(3){animation-delay:.09s}
+main.view-enter>section:nth-child(4){animation-delay:.135s}
+main.view-enter>section:nth-child(5){animation-delay:.18s}
+.app-nav .nav-item{transition:color .28s ease,background .28s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+.app-nav .nav-item.active{transform:translateY(-3px) scale(1.045);box-shadow:inset 0 0 0 1px rgba(196,207,220,.22),0 7px 18px rgba(18,49,82,.28)}
+.app-nav .nav-icon{transition:transform .3s ease}
+.app-nav .nav-item.active .nav-icon{transform:scale(1.16)}
+@media(prefers-reduced-motion:reduce){
+  main.view-enter,main.view-enter>section,main.view-enter>.foot{animation:none}
+  .app-nav .nav-item,.app-nav .nav-icon{transition:none;transform:none}
+}
+
+</style>
+  <link rel="stylesheet" href="./heritage-refresh.css?v=2">
+  <link rel="stylesheet" href="./heritage-ui-v3.css?v=29">
+<link rel="stylesheet" href="./heritage-calendar.css?v=12">
+<link rel="stylesheet" href="./heritage-fit.css?v=18">
+<link rel="stylesheet" href="./heritage-exos.css?v=2">
+<script defer src="./heritage-exos.js?v=2"></script>
+<link rel="stylesheet" href="./heritage-comfort.css?v=4">
+<script defer src="./heritage-comfort.js?v=3"></script>
+<link rel="stylesheet" href="./heritage-end.css?v=2">
+<link rel="stylesheet" href="./heritage-guide.css?v=3">
+<link rel="stylesheet" href="./heritage-session.css?v=4">
+<link rel="stylesheet" href="./heritage-body.css?v=7">
+<link rel="stylesheet" href="./heritage-plan.css?v=2">
+<link rel="stylesheet" href="./heritage-custom.css?v=7">
+<link rel="stylesheet" href="./heritage-stats.css?v=8">
+<link rel="stylesheet" href="./heritage-gym.css?v=8">
+</head>
+<body data-view="home">
+<header class="brand-header"><img class="brand-banner" src="./heritage-banner.jpg?v=2" width="1500" height="500" alt="HÉRITAGE — Si tu n’as pas tout donné, c’est que tu n’as rien donné."></header>
+
+<section class="home-panel" id="homePanel">
+<div class="home-week home-month" id="homeWeek"><div class="home-week-head"><strong>CALENDRIER DU MOIS</strong><div class="home-month-controls"><button type="button" id="homeMonthPrev" aria-label="Mois précédent">‹</button><span id="homeWeekRange"></span><button type="button" id="homeMonthNext" aria-label="Mois suivant">›</button></div></div><div class="home-month-weekdays"><span>LUN</span><span>MAR</span><span>MER</span><span>JEU</span><span>VEN</span><span>SAM</span><span>DIM</span></div><div class="home-week-grid" id="homeWeekGrid"></div><p class="home-month-hint">Appuie sur une date pour choisir toi-même ton entraînement.</p></div><button type="button" id="todayStart">SÉANCE DU JOUR</button><div class="home-kicker">AUJOURD’HUI</div><button type="button" class="home-session" id="homeStart"><span class="home-session-icon">Ⅱ</span><span class="home-session-copy"><strong id="homeSessionName">Ta séance</strong><small id="homeSessionMeta">Séance du programme</small></span><span class="home-chevron">›</span></button><button type="button" class="home-cta" id="homeStartCta"><span>▶</span> COMMENCER</button><div class="home-stats"><div><span class="home-stat-icon">▣</span><strong id="homeSessions">0</strong><small>Séances</small></div><div><span class="home-stat-icon">▥</span><strong id="homeProgress">—</strong><small>Progression</small></div><div><span class="home-stat-icon">♜</span><strong id="homeRecords">0</strong><small>Records</small></div></div><button type="button" class="home-link" id="homeProgram"><span>▤</span> Mon programme <b>›</b></button><button type="button" class="home-link" id="homeProgressLink"><span>▥</span> Progression <b>›</b></button></section>
+
+<main>
+<section class="hero hero-compact"><div id="today" class="muted"></div><h1>Ma performance</h1><p class="muted">Ton entraînement, tes charges, ta progression.</p></section>
+
+<section class="card" id="dashboard">
+<h2>Progression</h2><div class="progress-tabs" role="tablist" aria-label="Progression"><button type="button" class="progress-tab active" data-progress-tab="general">Général</button><button type="button" class="progress-tab" data-progress-tab="exercises">Exercices</button><button type="button" class="progress-tab" data-progress-tab="records">Records</button><button type="button" id="openStats">Stats</button></div>
+<div class="dashboard-grid">
+<div class="stat"><div class="stat-label">Séances enregistrées</div><div class="stat-value" id="statSessions">0</div></div>
+<div class="stat"><div class="stat-label">Évolution des charges</div><div class="stat-value" id="statWeek">0</div></div>
+<div class="stat"><div class="stat-label">Records</div><div class="stat-value" id="statDone">0</div></div>
+<div class="stat"><div class="stat-label">Volume saisi</div><div class="stat-value" id="statVolume">0 <span class="stat-unit">kg</span></div></div>
+</div>
+<button type="button" id="openBody">MENSURATIONS</button>
+<p class="dashboard-note">Tes statistiques, calculées depuis tes séances.</p>
+<div class="progress-wrap">
+<h3>Progression des charges</h3>
+<label for="progressExercise">Exercice à analyser</label><select id="progressExercise"></select>
+<div id="progressChart"></div>
+<div id="progressList" class="progress-list"></div><h3 style="margin-top:18px">Records personnels</h3><div id="personalRecords" class="record-list"></div>
+<p class="dashboard-note">Évolution basée sur tes charges enregistrées.</p>
+</div>
+</section>
+
+<section class="card" id="dayPicker"><img class="programs-banner" src="./heritage-banner.jpg?v=2" width="1500" height="500" alt="HÉRITAGE — Si tu n’as pas tout donné, c’est que tu n’as rien donné."><h2>Programmes</h2><div id="days" class="days"></div></section>
+<section class="card" id="workoutPanel"><div class="session-topbar"><button type="button" id="sessionBack" aria-label="Retour">‹</button><strong>Séance</strong><button type="button" class="session-more" aria-label="Options">•••</button></div>
+<details id="sessionDetails" class="session-details"><summary id="sessionSummary">DÉTAILS DE LA SÉANCE</summary><div class="session-details-content"><h2 id="title">Séance</h2><div id="description" class="sub"></div></div></details>
+<label for="phase">PHASE</label><select id="phase"></select>
+<p id="phaseInfo" class="muted"></p>
+<input id="date" type="hidden">
+<div id="exercises"></div>
+<label for="notes">NOTES</label><textarea id="notes" rows="3" placeholder="Sensations, énergie…"></textarea>
+<button class="primary" id="save">VALIDER LA SÉANCE</button>
+</section>
+<section class="card" id="historyPanel"><h2>Historique</h2><div id="history"></div></section>
+<section class="card" id="techniquesPanel"><h2>TECHNIQUES</h2><div id="techniques"></div></section>
+<section class="card" id="rulesPanel"><h2>RÈGLES DU CYCLE</h2><div id="rules"></div></section>
+<section class="card" id="profilePanel"><h2>Réglages</h2><div class="profile-mark">HÉRITAGE</div><p class="muted">Ton espace d’entraînement personnel.</p><div class="profile-row"><span>Programme actif</span><strong id="activeProgram">AUCUN</strong></div><div class="profile-row"><span>Dernière sauvegarde</span><strong id="lastBackup">Aucune</strong></div><button type="button" class="secondary" id="openHistory">VOIR L’HISTORIQUE</button><div class="backup-box"><button type="button" class="secondary" id="githubToggle">ACTIVER LA SAUVEGARDE AUTO</button><button type="button" class="secondary" id="githubRestore" hidden>RESTAURER DEPUIS GITHUB</button><button type="button" class="secondary" id="backupExport">EXPORTER MES DONNÉES</button><button type="button" class="secondary" id="backupImport">RESTAURER UNE SAUVEGARDE</button><input type="file" id="backupFile" accept=".json,application/json" hidden><p class="muted" id="backupInfo"></p></div></section>
+<div class="foot">HÉRITAGE · BUILT THROUGH DISCIPLINE</div>
+</main>
+<nav class="app-nav" aria-label="Navigation principale">
+<button type="button" onclick="window.heritageNavigate('home')" class="nav-item active" data-view="home" aria-label="Accueil"><span class="nav-icon">⌂</span><span>Accueil</span></button>
+<button type="button" onclick="window.heritageNavigate('training')" class="nav-item" data-view="training" aria-label="Programmes"><span class="nav-icon">▤</span><span>Programmes</span></button>
+<button type="button" onclick="window.heritageNavigate('progression')" class="nav-item" data-view="progression" aria-label="Progression"><span class="nav-icon">▥</span><span>Progression</span></button>
+<button type="button" onclick="window.heritageNavigate('guide')" class="nav-item" data-view="guide" aria-label="Guide"><span class="nav-icon">◫</span><span>Guide</span></button>
+<button type="button" onclick="window.heritageNavigate('profile')" class="nav-item" data-view="profile" aria-label="Réglages"><span class="nav-icon">◎</span><span>Réglages</span></button>
+</nav>
+<script>
+/* Navigation autonome : actions directes sur les boutons. */
+window.heritageNavigate = function(view) {
+  document.body.setAttribute('data-view', view);
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    var active = item.getAttribute('data-view') === view;
+    item.classList.toggle('active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+};
+document.addEventListener('click', function(event) {
+  var button = event.target.closest && event.target.closest('.nav-item');
+  if (button) window.heritageNavigate(button.getAttribute('data-view'));
+});
+document.addEventListener('click', function(event) {
+  var button = event.target.closest && event.target.closest('.nav-item');
+  if (!button) return;
+  var view = button.getAttribute('data-view');
+  if (!view) return;
+  document.body.setAttribute('data-view', view);
+  document.querySelectorAll('.nav-item').forEach(function(item) {
+    var active = item === button;
+    item.classList.toggle('active', active);
+    if (active) item.setAttribute('aria-current', 'page');
+    else item.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+});
+</script>
+<script src="./heritage-base.js?v=1"></script>
+<script src="./heritage-notes.js?v=3"></script>
+<script src="./heritage-import.js?v=1"></script>
+<script src="./heritage-run.js?v=2"></script>
+<script src="./heritage-cycles.js?v=5"></script>
+<script>
+'use strict';
+// Navigation de secours : reste active même si une erreur survient pendant l'initialisation.
+document.addEventListener('click',event=>{
+ const button=event.target.closest('.nav-item');
+ if(!button)return;
+ const view=button.dataset.view;
+ if(!view)return;
+ document.body.dataset.view=view;
+ document.querySelectorAll('.nav-item').forEach(item=>{
+  const active=item===button;
+  item.classList.toggle('active',active);
+  item.setAttribute('aria-current',active?'page':'false');
+ });
+});
+(async()=>{
+const DATA=window.HERITAGE_BASE;
+const $=id=>document.getElementById(id), names=Object.keys(DATA.p);
+let selected='RUNNING',history=[];
+// Programmes ajoutés par l'utilisateur ; aucun au départ.
+const PROGRAMS=[];
+// Séances créées par l'utilisateur : ajoutées aux autres pour profiter du même écran d'entraînement.
+function readCustom(){try{const d=JSON.parse(localStorage.getItem('partage-custom-v1'));return {sessions:d?.sessions||{},exercises:d?.exercises||[],folders:d?.folders||[],programs:d?.programs||{}}}catch(e){return {sessions:{},exercises:[],folders:[],programs:{}}}}
+const CYCLE_COLORS=['#4d8dff','#f08a3c','#a97bff','#f0c53a','#ff6fae','#4fc3a1','#ff7d6b','#8fd14f'];
+function injectCustom(){const data=readCustom();
+ const row=e=>{const target=e.sets+' × '+e.reps,rest=e.rest<60?e.rest+' s':Math.floor(e.rest/60)+' min'+(e.rest%60?' '+e.rest%60:'');return [e.name,target,(e.tempo||'libre')+' · '+rest,e.note||'',[],[target],'']};
+ Object.entries(data.sessions).forEach(([id,s])=>{DATA.p[id]=[s.name,'','',s.exercises.map(row)]});
+ Object.keys(DATA.p).filter(k=>k.startsWith('prog:')).forEach(k=>delete DATA.p[k]);PROGRAMS.length=0;
+ const colors=window.heritageCycles?.colors||{};Object.keys(colors).forEach(k=>delete colors[k]);
+ Object.entries(data.programs).filter(([,p])=>!p.deleted).forEach(([id,p],n)=>{
+  const keys=p.sessions.map((s,i)=>{const k=id+':'+i;DATA.p[k]=[s.name,'','',s.exercises.map(row).map(ex=>{ex[5]=Array(p.weeks).fill(ex[1]);return ex})];return k});
+  PROGRAMS.push({id,name:p.name,weeks:p.weeks,sessions:keys});colors[p.name]=CYCLE_COLORS[n%CYCLE_COLORS.length];
+ });
+ if(selected!=='RUNNING'&&!DATA.p[selected])selected='RUNNING';
+ $('progressExercise').replaceChildren();
+}
+injectCustom();
+// Programme en cours : celui de la dernière séance faite, sinon le premier.
+function currentProgram(){const last=[...history].sort((a,b)=>String(b.date).localeCompare(String(a.date))).find(s=>PROGRAMS.some(p=>String(s.title||'').endsWith(' · '+p.name)));return last?PROGRAMS.find(p=>last.title.endsWith(' · '+p.name)):PROGRAMS[0]}
+function showActive(){const p=currentProgram();$('activeProgram').textContent=p?p.name.toUpperCase():'AUCUN'}
+window.heritageCustom={inject:injectCustom,catalog(){const found=new Map(window.HERITAGE_CATALOG.map(e=>[e.name,{name:e.name,groups:[...e.groups]}]));Object.entries(DATA.p).forEach(([key,w])=>{if(key.startsWith('custom:'))return;const group=String(w[0]).toUpperCase().match(/PUSH|PULL|LEGS|UPPER|LOWER/)?.[0];w[3].forEach(ex=>{const item=found.get(ex[0])||{name:ex[0],groups:[]};if(group&&!item.groups.includes(group))item.groups.push(group);found.set(ex[0],item)})});return [...found.values()]}};
+let openProgram=null;
+const programOf=key=>String(key).startsWith('custom:')?{id:'custom',name:'Ma séance',weeks:1,sessions:[key],labels:['Séance libre']}:PROGRAMS.find(p=>p.sessions.includes(key));
+const weekLabels=program=>program.labels||Array.from({length:program.weeks},(_,i)=>program.name+' · S'+(i+1));
+function currentWeek(program){
+ // Sans date de début : première semaine dont toutes les séances ne sont pas validées.
+ if(!program.start){const labels=weekLabels(program),i=labels.findIndex(l=>new Set(history.filter(s=>s.phase===l&&s.kind!=='running').map(s=>String(s.title||'').split(' · ')[0].toUpperCase())).size<program.sessions.length);return i<0?program.weeks-1:i}
+ const days=(new Date(todayISO()+'T00:00:00')-new Date(program.start+'T00:00:00'))/864e5;return Math.max(0,Math.min(program.weeks-1,Math.floor(Math.round(days)/7)))}
+function setPhases(key){const program=programOf(key),values=program?weekLabels(program):DATA.ph;if([...phaseSelect.options].map(o=>o.value).join()===values.join())return;phaseSelect.replaceChildren(...values.map(v=>new Option(v,v)));if(program)phaseSelect.selectedIndex=currentWeek(program)}
+const sessionPosition=key=>{const program=programOf(key),list=program?program.sessions:names;return 'Séance '+(list.indexOf(key)+1)+' / '+list.length};
+const phaseSelect=$('phase');DATA.ph.forEach(p=>{const o=document.createElement('option');o.value=p;o.textContent=p;phaseSelect.append(o)});
+function todayISO(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+$('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('date').value=todayISO();
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function removeWeekdayLabels(value){return String(value??'').replace(/\b(lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)\b/gi,' ').replace(/\s*([·|–—-])\s*/g,' ').replace(/\s{2,}/g,' ').replace(/^\s+|\s+$/g,'').replace(/^[,;:]+\s*|\s*[,;:]+$/g,'')}
+// Avancement d'un bloc : séances différentes validées (séance + semaine) sur le total prévu.
+function programPercent(p){
+ const weeks=new Set(weekLabels(p)),done=new Set();
+ history.forEach(s=>{if(weeks.has(s.phase)&&s.kind!=='running')done.add(s.phase+'|'+String(s.title||'').split(' · ')[0].toUpperCase())});
+ return Math.min(100,Math.floor(done.size*100/(p.weeks*p.sessions.length)));
+}
+window.addEventListener('heritage-saved',()=>{renderDays();showActive()});
+// Dans un programme, glisser vers la droite ramène à la liste.
+{let x=0,y=0,on=false;
+ document.addEventListener('touchstart',e=>{on=!!openProgram&&document.body.dataset.view==='training'&&!!e.target.closest('main')&&!e.target.closest('#workoutPanel');x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(on&&dx>60&&dx>Math.abs(dy)*1.5){if(openSession)openSession=null;else openProgram=null;renderDays()}on=false},{passive:true});
+}
+let openSession=null;
+function renderDays(){
+ const box=$('days');box.replaceChildren();document.querySelector('.programs-banner').hidden=!!openProgram;
+ const button=(className,title,hint,onclick)=>{const b=document.createElement('button');b.type='button';b.className='day '+className;const t=document.createElement('strong');t.textContent=title;b.append(t);if(hint){const h=document.createElement('small');h.textContent=hint;b.append(h)}b.onclick=onclick;box.append(b);return b};
+ const begin=key=>{openSession=null;saveWorkoutDraft();selected=key;setPhases(key);const program=programOf(key);if(program)phaseSelect.selectedIndex=currentWeek(program);else if(key!=='RUNNING')phaseSelect.selectedIndex=0;sessionInProgress=true;workoutSlideIndex=0;persistSessionPosition();setView('training');document.body.classList.add('session-selected');renderWorkout()};
+ const start=key=>{if(suspended()?.selected===key){resumeSession();return}if(key!=='RUNNING'&&window.heritageGym){window.heritageGym.ask(key,()=>begin(key));return}begin(key)};
+ window.heritageStart=start;
+ const open=id=>{openProgram=id;openSession=null;renderDays()};
+ if(!openProgram){
+  const active=currentProgram();
+  PROGRAMS.forEach(p=>{
+   button('program-card'+(p===active?' is-current':''),p.name,'',()=>open(p.id));
+   const pct=document.createElement('span');pct.className='program-pct';pct.textContent=programPercent(p)+' %';box.lastElementChild.append(pct)});
+  button('program-card program-add','+ Ajouter un programme','',()=>window.heritagePrograms.open());
+  button('program-card program-running','Running','',()=>start('RUNNING'));
+  button('program-card program-custom','Créer ma propre séance','',null);
+  button('program-card program-other','Autre séance','',null);
+  return;
+ }
+ const program=PROGRAMS.find(p=>p.id===openProgram);
+ if(!program){openProgram=openSession=null;renderDays();return}
+ if(openSession&&!DATA.p[openSession])openSession=null;
+ const heading=document.createElement('div');heading.className='program-heading';
+ const back=document.createElement('button');back.type='button';back.className='program-back';back.textContent='‹';back.setAttribute('aria-label',openSession?'Retour aux séances':'Retour aux programmes');back.onclick=()=>open(openSession?program.id:null);
+ const h=document.createElement('h3');h.textContent=openSession?removeWeekdayLabels(DATA.p[openSession][0]):program.name;
+ heading.append(back,h);box.append(heading);
+ if(openSession){
+  // Aperçu : la liste des exercices, la séance (et son chrono) ne démarre qu'au bouton.
+  const w=DATA.p[openSession],week=currentWeek(program),key=openSession;
+  const info=document.createElement('p');info.className='preview-info';info.textContent=w[3].length+(w[3].length>1?' exercices':' exercice')+(program.weeks>1?' · Semaine '+(week+1)+'/'+program.weeks:'');box.append(info);
+  w[3].forEach((ex,i)=>{const row=button('preview-row',(window.heritageNotes?.label(ex[0])??ex[0]),ex[5]?.[week]||ex[1],null);row.dataset.num=i+1;window.heritageExos?.decorate(row,ex[0])});
+  const go=document.createElement('button');go.type='button';go.className='preview-start';go.textContent='COMMENCER LA SÉANCE';go.onclick=()=>start(key);box.append(go);
+  return;
+ }
+ program.sessions.forEach(key=>{const w=DATA.p[key];button('program-session',removeWeekdayLabels(w[0]).toUpperCase(),w[3].length+(w[3].length>1?' exercices':' exercice'),()=>{openSession=key;renderDays()})});
+ button('program-session program-edit','MODIFIER LE PROGRAMME','',()=>window.heritagePrograms.open(program.id));
+}
+ function selectedRows(ex){return ex[4].filter(x=>DATA.ph[x[0]]===phaseSelect.value)}
+
+function numericValue(v){const n=parseFloat(String(v??'').replace(',','.').replace(/[^0-9.,-]/g,''));return Number.isFinite(n)?n:NaN}
+function targetRepMax(v){const s=String(v??'');const range=s.match(/(\d+)\s*[-–à]\s*(\d+)/i);if(range)return Number(range[2]);const one=s.match(/\d+/);return one?Number(one[0]):NaN}
+function exerciseHistory(name){return history.flatMap(s=>(s.items||[]).filter(x=>x.name===name).flatMap(x=>Array.isArray(x.sets)&&x.sets.length?x.sets.map((set,i)=>({date:s.date,load:numericValue(set.load),reps:numericValue(set.reps),done:!!set.done,set:i+1})): [{date:s.date,load:numericValue(x.load),reps:numericValue(x.reps),done:!!x.done}])).filter(x=>Number.isFinite(x.load)).sort((a,b)=>a.date.localeCompare(b.date))}
+function progressionAdvice(ex){
+ const entries=exerciseHistory(ex[0]);if(!entries.length)return 'Saisis une charge pour démarrer ton suivi.';
+ const last=entries[entries.length-1],best=Math.max(...entries.map(x=>x.load)),maxReps=targetRepMax(ex[1]);
+ let advice='Base actuelle : '+last.load+' kg. Cherche une répétition de plus.';
+ if(last.done&&Number.isFinite(last.reps)&&Number.isFinite(maxReps)&&last.reps>=maxReps){
+   const next=Math.ceil((last.load*1.02)*2)/2;
+   advice='Objectif atteint : '+last.reps+' reps. Prochaine cible possible : '+next+' kg, si la technique reste propre.';
+ }else if(!last.done){advice='Consolide '+last.load+' kg avant d’augmenter.'}
+ return advice+' Record : '+best+' kg.';
+}
+
+function makeSetRow(number,initial){
+ const tr=document.createElement('tr');tr.className='entry-set-row';
+ const no=document.createElement('td');no.textContent=number;
+ const loadCell=document.createElement('td');const load=document.createElement('input');load.type='number';load.step='any';load.inputMode='decimal';load.placeholder='kg';load.value=initial?.load??'';load.setAttribute('aria-label','Charge série '+number);loadCell.append(load);
+ const repsCell=document.createElement('td');const reps=document.createElement('input');reps.type='number';reps.step='1';reps.inputMode='numeric';reps.placeholder='reps';reps.value=initial?.reps??'';reps.setAttribute('aria-label','Répétitions série '+number);repsCell.append(reps);
+ const noteCell=document.createElement('td');const note=document.createElement('input');note.placeholder='Note';note.value=initial?.note??'';note.setAttribute('aria-label','Note série '+number);noteCell.append(note);
+ const doneCell=document.createElement('td');const done=document.createElement('input');done.type='checkbox';done.checked=!!initial?.done;done.setAttribute('aria-label','Série '+number+' terminée');doneCell.append(done);
+ // Série cochée dès que la charge et les répétitions sont remplies.
+ const begun=e=>{if(e.target.value!==''&&!tr.dataset.rested){tr.dataset.rested='1';tr.dispatchEvent(new Event('heritage-set-done',{bubbles:true}))}};[load,reps,note].forEach(el=>el.addEventListener('input',begun));
+ const autoCheck=()=>{done.checked=load.value!==''&&reps.value!==''};load.addEventListener('input',autoCheck);reps.addEventListener('input',autoCheck);
+ // Toucher une case déjà remplie sélectionne sa valeur : la nouvelle saisie la remplace.
+ [load,reps].forEach(input=>input.addEventListener('focus',()=>input.select()));
+ const rest=()=>{if(done.checked&&!tr.dataset.rested){tr.dataset.rested='1';tr.dispatchEvent(new Event('heritage-set-done',{bubbles:true}))}};[load,reps,done].forEach(el=>el.addEventListener('change',rest));
+ tr.append(no,loadCell,repsCell,noteCell,doneCell);tr._fields={load,reps,note,done,extra:initial?.extra||null,effort:initial?.effort||0};return tr;
+}
+const restTimers=new Map();
+function restSecondsFrom(text){
+ const matches=[...String(text||'').matchAll(/(\d+)\s*(min(?:ute)?s?|m|sec(?:onde)?s?|s)(?:\s*(\d{1,2}))?\b/gi)];
+ if(!matches.length)return 60;
+ const m=matches[matches.length-1],unit=m[2].toLowerCase(),n=Number(m[1]);
+ return unit==='m'||unit.startsWith('min')?n*60+Number(m[3]||0):n;
+}
+function formatTimer(seconds){
+ const n=Math.max(0,Math.ceil(seconds));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+}
+function buildRestTimer(ex,section){
+ const wrap=document.createElement('div');wrap.className='rest-inline';
+ const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;if(tag==='button')e.type='button';return e};
+ const time=mk('strong','rest-timer-display');
+ const initialSeconds=restSecondsFrom(ex[2]);
+ const field=(value,max,label)=>{const i=mk('input');i.type='number';i.min='0';i.max=max;i.inputMode='numeric';i.value=value;i.setAttribute('aria-label',label);return i};
+ const minutes=field(Math.floor(initialSeconds/60),'60','Minutes de repos'),seconds=field(initialSeconds%60,'59','Secondes de repos');
+ const edit=mk('div','rest-edit');edit.hidden=true;
+ [[minutes,'MIN'],[seconds,'SEC']].forEach(([i,t])=>{const l=mk('label','rest-time-field');l.append(i,t);edit.append(l)});
+ const label=mk('button','rest-time');label.setAttribute('aria-label','Modifier la durée du repos');label.append(mk('small','','REPOS'),time);label.onclick=()=>{edit.hidden=!edit.hidden};
+ const start=mk('button','rest-play','▶'),reset=mk('button','rest-reset','↻'),quick=mk('button','rest-quick','15 s');
+ start.setAttribute('aria-label','Démarrer ou mettre en pause');reset.setAttribute('aria-label','Remettre à zéro');quick.setAttribute('aria-label','Chrono de 15 secondes');
+ const selectedDuration=()=>Math.max(1,Math.min(3600,(Number(minutes.value)||0)*60+(Number(seconds.value)||0)));
+ const syncDuration=()=>{let m=Math.max(0,Math.min(60,Math.floor(Number(minutes.value)||0)));let sec=Math.max(0,Math.min(59,Math.floor(Number(seconds.value)||0)));minutes.value=m;seconds.value=sec;return m*60+sec;};
+ const state={remaining:initialSeconds,endAt:0,interval:null,running:false};
+ const render=()=>{time.textContent=formatTimer(state.remaining);start.textContent=state.running?'Ⅱ':'▶';wrap.classList.toggle('ending',state.running&&state.remaining>0&&state.remaining<=5);};
+ const stop=()=>{if(state.interval)clearInterval(state.interval);state.interval=null;state.running=false;};
+ const tick=()=>{state.remaining=Math.max(0,(state.endAt-Date.now())/1000);if(state.remaining<=0){state.remaining=0;stop();time.classList.add('finished');if(wrap.isConnected&&Date.now()-state.endAt<3000)window.heritageComfort?.chime();if(navigator.vibrate)navigator.vibrate([180,100,180]);}render();};
+ const changeDuration=()=>{const n=syncDuration();state.remaining=n||60;stop();time.classList.remove('finished');render();};
+ minutes.onchange=changeDuration;seconds.onchange=changeDuration;
+ reset.onclick=()=>{stop();state.remaining=selectedDuration();time.classList.remove('finished');render();};
+ wrap.restart=()=>{restTimers.current?.();stop();state.remaining=selectedDuration();start.onclick();restTimers.current=()=>{stop();state.remaining=selectedDuration();render()}};
+ const run=()=>{if(state.running){tick();stop();render();return}if(state.remaining<=0)state.remaining=selectedDuration();state.endAt=Date.now()+state.remaining*1000;state.running=true;time.classList.remove('finished');state.interval=setInterval(tick,200);render()};
+ start.onclick=run;
+ reset.onclick=()=>{stop();state.remaining=selectedDuration();time.classList.remove('finished');render();};
+ const launch=duration=>{restTimers.current?.();stop();state.remaining=duration;run();restTimers.current=()=>{stop();state.remaining=selectedDuration();render()}};
+ wrap.restart=()=>launch(selectedDuration());
+ quick.onclick=()=>launch(15);
+ const row=mk('div','rest-row');row.append(label,start,reset,quick);wrap.append(row,edit);render();return wrap;
+}
+function buildExerciseIllustration(name){
+ const n=String(name||'').toLocaleLowerCase('fr');
+ let kind='generic',label='MOUVEMENT';
+ if(/traction|pull.?up|chin.?up/.test(n)){kind='pullup';label='TRACTIONS';}
+ else if(/développé.*(incliné|incline).*(haltère|dumbbell)|incliné.*haltère/.test(n)){kind='incline';label='DÉVELOPPÉ INCLINÉ';}
+ else if(/développé.*couché|bench.?press/.test(n)){kind='bench';label='DÉVELOPPÉ COUCHÉ';}
+ else if(/squat|presse à cuisse|leg press/.test(n)){kind='squat';label='JAMBES';}
+ else if(/curl|biceps/.test(n)){kind='curl';label='CURL BICEPS';}
+ else if(/rowing|tirage horizontal|row\b/.test(n)){kind='row';label='TIRAGE';}
+ else if(/développé militaire|shoulder press|élévation/.test(n)){kind='shoulder';label='ÉPAULES';}
+ else if(/soulevé de terre|deadlift|hip.?thrust/.test(n)){kind='deadlift';label='CHAÎNE POSTÉRIEURE';}
+ else if(/fente|lunge/.test(n)){kind='lunge';label='FENTES';}
+ else if(/extension.*triceps|push.?down|barre au front/.test(n)){kind='triceps';label='TRICEPS';}
+ const common='<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172943"/><stop offset="1" stop-color="#080f1c"/></linearGradient></defs><rect x="1" y="1" width="318" height="188" rx="14" fill="url(#bg)" stroke="#bca16d" stroke-opacity=".35"/><path d="M18 160H302" stroke="#d8d0bd" stroke-opacity=".12"/><path d="M18 25H68" stroke="#244caa" stroke-width="3"/><path d="M68 25H118" stroke="#f1eee5" stroke-width="3"/><path d="M118 25H168" stroke="#d94b50" stroke-width="3"/>';
+ const person='stroke="#eee9dc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+ const gold='stroke="#d0b078" stroke-width="4" stroke-linecap="round" fill="none"';
+ const art={
+ pullup:'<path '+gold+' d="M92 49H228M100 43V55M220 43V55"/><circle cx="160" cy="76" r="10" fill="#eee9dc"/><path '+person+' d="M160 87L160 119M160 94L128 65L112 50M160 94L192 65L208 50M160 119L143 145L132 158M160 119L177 145L188 158"/>',
+ incline:'<path '+gold+' d="M92 143L203 87M108 150L220 94M119 149V165M208 96V165"/><circle cx="143" cy="91" r="9" fill="#eee9dc"/><path '+person+' d="M151 98L187 116L211 130M153 100L129 115L111 123M187 116L196 91M211 130L224 111M129 115L108 145L94 151M187 116L178 143L162 151"/><path '+gold+' d="M183 79V99M175 79H191M216 99V119M208 99H224"/>',
+ bench:'<path '+gold+' d="M78 139H242M100 139V162M222 139V162"/><circle cx="145" cy="112" r="9" fill="#eee9dc"/><path '+person+' d="M154 117L190 125L211 137M154 117L130 130L108 139M190 125L197 99M211 137L226 153M130 130L113 150L98 153"/><path '+gold+' d="M105 68H215M112 60V76M208 60V76M160 68V83"/>',
+ squat:'<path '+gold+' d="M78 55H242M88 47V63M232 47V63"/><circle cx="160" cy="79" r="9" fill="#eee9dc"/><path '+person+' d="M160 90L160 119L137 138L110 147L94 147M160 119L185 137L211 146L229 146M160 96L142 77L130 64M160 96L178 77L190 64"/>',
+ curl:'<circle cx="160" cy="58" r="9" fill="#eee9dc"/><path '+person+' d="M160 68L160 119L145 151L132 160M160 119L175 151L188 160M160 82L133 98L139 70M160 82L187 98L181 70"/><path '+gold+' d="M126 64V77M119 64H133M174 64V77M167 64H181"/>',
+ row:'<path '+gold+' d="M80 145H240M99 145V160M222 145V160"/><circle cx="135" cy="76" r="9" fill="#eee9dc"/><path '+person+' d="M143 84L174 110L203 119M174 110L154 140L128 150M174 110L198 139L220 150M143 88L116 108L91 119M116 108L101 132"/><path '+gold+' d="M84 119H105M84 113V125M105 113V125"/>',
+ shoulder:'<circle cx="160" cy="88" r="9" fill="#eee9dc"/><path '+person+' d="M160 98L160 135L145 158M160 135L175 158M160 105L132 76L126 48M160 105L188 76L194 48"/><path '+gold+' d="M116 47H136M184 47H204M126 39V55M194 39V55"/>',
+ deadlift:'<circle cx="139" cy="62" r="9" fill="#eee9dc"/><path '+person+' d="M146 71L169 103L190 125L210 146M169 103L145 126L128 150M146 76L120 105L100 123M120 105L101 127"/><path '+gold+' d="M74 147H246M82 138V156M238 138V156"/>',
+ lunge:'<circle cx="160" cy="52" r="9" fill="#eee9dc"/><path '+person+' d="M160 62L160 103L132 124L101 139L83 139M160 103L185 121L211 145L229 145M160 72L137 92L126 111M160 72L183 92L194 111"/>',
+ triceps:'<circle cx="160" cy="55" r="9" fill="#eee9dc"/><path '+person+' d="M160 65L160 119L144 151M160 119L176 151M160 76L137 94L139 126M160 76L183 94L181 126"/><path '+gold+' d="M126 127H152M168 127H194M139 121V133M181 121V133"/>',
+ generic:'<circle cx="160" cy="58" r="9" fill="#eee9dc"/><path '+person+' d="M160 68L160 119L143 151M160 119L177 151M160 82L133 103L119 124M160 82L187 103L201 124"/><path '+gold+' d="M112 126H128M192 126H208"/>'
+ };
+ const wrap=document.createElement('div');wrap.className='exercise-art';wrap.setAttribute('role','img');wrap.setAttribute('aria-label','Pictogramme du '+name);
+ wrap.innerHTML='<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+common+art[kind]+'</svg><span>'+label+'</span>';
+ return wrap;
+}
+
+let workoutSlideIndex=0;
+ const SESSION_STATE_KEY='partage-active-session-v2';
+ let sessionInProgress=false;
+ try{
+  const saved=JSON.parse(localStorage.getItem(SESSION_STATE_KEY)||'null');
+  if(saved&&saved.active&&((DATA.p[saved.selected])||saved.selected==='RUNNING')){
+   selected=saved.selected;
+   sessionInProgress=true;
+   setPhases(selected);
+   if([...phaseSelect.options].some(o=>o.value===saved.phase))phaseSelect.value=saved.phase;
+   openProgram=selected.startsWith('custom:')?null:programOf(selected)?.id||null;
+   workoutSlideIndex=Math.max(0,Number(saved.exerciseIndex)||0);
+  }
+ }catch(e){}
+ function persistSessionPosition(){
+  try{localStorage.setItem(SESSION_STATE_KEY,JSON.stringify({active:sessionInProgress,selected,exerciseIndex:workoutSlideIndex,phase:phaseSelect.value,updatedAt:Date.now()}));}catch(e){}
+ }
+const DRAFT_KEY='partage-workout-draft-v1';
+// Séance et phase réellement affichées : le brouillon doit suivre l'écran, pas la dernière séance consultée.
+let rendered=null;
+function draftId(){return selected+'|'+(selected==='RUNNING'?'Course':phaseSelect.value)}
+function saveWorkoutDraft(){
+ if(!rendered)return;
+ const {selected,phase}=rendered;
+ try{
+  const all=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');
+  const draft={selected,phase,notes:$('notes')?.value||'',items:{},comments:{}};
+  if(selected==='RUNNING'){
+   draft.running={km:$('runningKm')?.value||'',time:$('runningTime')?.value||'',pace:$('runningPace')?.value||''};
+  }else{
+   [...$('exercises').querySelectorAll('.exercise-slide')].forEach((slide,i)=>{
+    const rows=[...slide.querySelectorAll('.entry-set-row')].map(row=>({load:row._fields.load.value,reps:row._fields.reps.value,note:row._fields.note.value,done:row._fields.done.checked,extra:row._fields.extra||undefined,effort:row._fields.effort||undefined}));
+    draft.items[DATA.p[selected][3][i][0]]=rows;
+    if(slide._comment)draft.comments[DATA.p[selected][3][i][0]]=slide._comment;
+   });
+  }
+  all[selected+'|'+(selected==='RUNNING'?'Course':phase)]=draft;localStorage.setItem(DRAFT_KEY,JSON.stringify(all));
+ }catch(e){console.warn('Brouillon HÉRITAGE non sauvegardé',e)}
+}
+function restoreWorkoutDraft(){
+ try{
+  const all=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}'),d=all[draftId()];if(!d)return;
+  if($('notes'))$('notes').value=d.notes||'';
+  if(selected==='RUNNING'){
+   [['runningKm','km'],['runningTime','time'],['runningPace','pace']].forEach(([id,k])=>{if($(id)&&d.running)$(id).value=d.running[k]||''});
+  }else{
+   [...$('exercises').querySelectorAll('.exercise-slide')].forEach((slide,i)=>{
+    const name=DATA.p[selected][3][i][0],rows=d.items?.[name]||[],body=slide.querySelector('tbody');
+    slide.noteLine?.set(d.comments?.[name]||'');
+    while(body.children.length<rows.length)body.append(makeSetRow(body.children.length+1,{}));
+    [...body.children].forEach((row,j)=>{const v=rows[j];if(v){row._fields.load.value=v.load||'';row._fields.reps.value=v.reps||'';row._fields.note.value=v.note||'';row._fields.done.checked=!!v.done;row._fields.extra=v.extra||null;row._fields.effort=v.effort||0}});
+   });
+  }
+ }catch(e){console.warn('Brouillon HÉRITAGE illisible',e)}
+}
+$('exercises').addEventListener('input',saveWorkoutDraft);
+$('exercises').addEventListener('change',saveWorkoutDraft);
+$('notes').addEventListener('input',saveWorkoutDraft);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveWorkoutDraft()});
+window.addEventListener('pagehide',saveWorkoutDraft);
+// Dernière performance connue, d'abord dans la même salle : proposée en grisé, jamais saisie à ta place.
+function showWeekSuggestions(program,slides){
+ const gym=window.heritageGym,labels=weekLabels(program),title=removeWeekdayLabels(DATA.p[selected][0]).toUpperCase();
+ const now=labels.indexOf(phaseSelect.value),here=gym?.placeKey(gym.meta(selected))||'';
+ const past=history.filter(s=>s.kind!=='running').map((s,order)=>({s,order})).sort((a,b)=>String(b.s.date).localeCompare(String(a.s.date))||b.order-a.order);
+ slides.forEach((slide,i)=>{
+  const name=DATA.p[selected][3][i][0];
+  let best=null;
+  past.forEach(({s},age)=>{
+   const item=(s.items||[]).find(x=>x.name===name&&x.sets?.length);if(!item)return;
+   const week=String(s.title||'').split(' · ')[0].toUpperCase()===title?labels.indexOf(s.phase):-1;
+   if(program.id!=='custom'&&week>now)return;
+   const key=gym?.placeKey(s)||'',place=!here||key===here?0:!key?1:2;
+   const rank=[place,program.id!=='custom'&&week<0?1:0,program.id==='custom'?0:-week,age];
+   if(!best||rank.some((v,k)=>v<best.rank[k]&&rank.slice(0,k).every((x,j)=>x===best.rank[j])))best={rank,item,s,week};
+  });
+  slide.querySelector('.gym-source')?.remove();
+  if(!best)return;
+  const carry={};let extra=null;
+  slide.querySelectorAll('.entry-set-row').forEach((row,j)=>{
+   const set=best.item.sets.find(x=>Number(x.set)===j+1)||{};
+   extra=set.extra||extra;row._fields.prevExtra=extra;
+   ['load','reps'].forEach(key=>{const value=set[key]!=null&&set[key]!==''?set[key]:carry[key];if(value==null||value==='')return;carry[key]=value;const input=row._fields[key];input.placeholder=String(value);input.classList.add('suggested')});
+  });
+ });
+}
+function renderWorkout(){
+ if(sessionInProgress&&selected!=='RUNNING')window.heritageEnd?.start(selected);
+  const sessionDetails=$('sessionDetails');if(sessionDetails)sessionDetails.open=true;
+ setPhases(selected);const program=programOf(selected);
+ const box=$('exercises');box.replaceChildren();$('notes').value='';rendered={selected,phase:phaseSelect.value};document.querySelector('main').scrollTop=0;document.querySelector('.session-topbar strong').textContent=selected==='RUNNING'?'RUNNING':removeWeekdayLabels(DATA.p[selected][0]);workoutSlideIndex=Math.max(0,Number((()=>{try{return JSON.parse(localStorage.getItem(SESSION_STATE_KEY)||'{}').exerciseIndex}catch(e){return 0}})())||0);const phaseLabel=phaseSelect.previousElementSibling;
+ if(selected==='RUNNING'){$('save').hidden=false;$('title').textContent='RUNNING';$('description').textContent='Enregistre ta sortie course à pied.';$('sessionSummary').textContent='DÉTAILS DE RUNNING';if(phaseLabel)phaseLabel.style.display='none';phaseSelect.style.display='none';$('phaseInfo').style.display='none';window.heritageRun.render(box,history);restoreWorkoutDraft();return;}if(phaseLabel)phaseLabel.style.display='';phaseSelect.style.display='';$('phaseInfo').style.display='';
+ const w=DATA.p[selected];$('title').textContent=removeWeekdayLabels(w[0]);$('description').textContent=sessionPosition(selected);$('sessionSummary').textContent='DÉTAILS DE '+removeWeekdayLabels(w[0]);
+ const track=document.createElement('div');track.className='exercise-track';track.id='exerciseTrack';
+ const progress=document.createElement('div');progress.className='exercise-progress';
+ const count=document.createElement('span');count.className='exercise-count';
+ const bar=document.createElement('div');bar.className='exercise-progress-bar';const fill=document.createElement('span');bar.append(fill);
+ const nav=document.createElement('div');nav.className='exercise-nav';
+ const next=document.createElement('button');next.type='button';next.className='primary';next.textContent='VALIDER LA SÉANCE';
+ nav.append(next);progress.append(count,bar);box.append(progress,track,nav);
+ if(program){
+  const weeks=document.createElement('div');weeks.className='week-chips';
+  weekLabels(program).forEach((label,i)=>{const b=document.createElement('button');b.type='button';b.textContent='S'+(i+1);b.classList.toggle('active',phaseSelect.value===label);b.onclick=()=>{if(phaseSelect.value===label)return;saveWorkoutDraft();phaseSelect.value=label;renderWorkout()};weeks.append(b)});
+  weeks.classList.toggle('is-single',program.weeks===1);box.prepend(weeks);
+ }
+ const slides=[];
+ w[3].forEach((ex,i)=>{
+  const section=document.createElement('article');section.className='exercise exercise-slide';
+  const top=document.createElement('div');top.className='exercise-slide-top';
+  const number=document.createElement('span');number.className='exercise-number';number.textContent='EXERCICE '+String(i+1).padStart(2,'0');
+  const title=document.createElement('strong');title.className='exercise-title';title.textContent=(window.heritageNotes?.label(ex[0])??ex[0]);top.append(number,title);if(window.heritageNotes)top.append(window.heritageNotes.pencil(ex[0],v=>{title.textContent=v}));section.append(top);
+
+  const meta=document.createElement('div');meta.className='meta';
+  [['OBJECTIF',ex[1]],['TEMPO / REPOS',ex[2]],['TECHNIQUE',ex[3]]].forEach(([k,v])=>{const pill=document.createElement('span');pill.className='pill';pill.innerHTML='<b>'+esc(k)+'</b> '+esc(v||'—');meta.append(pill)});section.append(meta);
+  const noRest=window.heritageGym?.superA(ex),restTimer=noRest?null:buildRestTimer(ex,section);if(restTimer)section.addEventListener('heritage-set-done',()=>restTimer.restart());
+  const table=document.createElement('table');table.className='sets entry-sets';table.innerHTML='<thead><tr><th>Série</th><th>Charge (kg)</th><th>Répétitions</th><th>Note</th><th>✓</th></tr></thead>';
+  const body=document.createElement('tbody');const target=program?ex[5][phaseSelect.selectedIndex]:'';
+  const prescribed=program?[]:selectedRows(ex);const rows=program?Number(target.match(/^\d+/)?.[0]||3):Math.max(3,prescribed.length);
+  for(let n=1;n<=rows;n++)body.append(makeSetRow(n,{}));
+  table.append(body);section.append(table);
+  const add=document.createElement('button');add.type='button';add.className='secondary add-set';add.textContent='+ AJOUTER UNE SÉRIE';add.onclick=()=>body.append(makeSetRow(body.children.length+1,{}));section.append(add);
+  const advice=document.createElement('div');advice.className='coach-tip';advice.innerHTML='<strong>CONSEIL DE PROGRESSION</strong><br>'+esc(progressionAdvice(ex));section.append(advice);
+  // Les séries, puis le chrono juste en dessous.
+  const setsPanel=document.createElement('div');setsPanel.className='slide-panel slide-panel-sets';setsPanel.append(table);
+  if(program){
+   // Fiche « cartes » : la consigne en blocs, la charge repère avec les séries.
+   const mk=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+   const [tempo,rest]=ex[2].split(' · ');
+   const [main,...extra]=String(target).split(' · ');
+   const rir=extra.join(' · ').match(/^RIR\s*(.+)$/)?.[1];
+   const stats=mk('div','ex-stats');
+   [['SÉRIES',main.replace(/\s*reps\b/,'').replace(/\s*\/jambe/,'')],['RIR',rir],['TEMPO',tempo],['REPOS',rest]].forEach(([k,v])=>{if(!v)return;const c=mk('div');c.append(mk('small','',k),mk('strong',v.length>8?'is-long':'',v));stats.append(c)});
+   const tags=mk('div','ex-tags');
+   const variant=title.textContent.match(/^(.*?)\s+—\s+(.+)$/);
+   if(variant){title.textContent=variant[1];tags.append(mk('span','ex-tag is-load',variant[2]))}
+   if(/\/jambe/.test(main))tags.append(mk('span','ex-tag','PAR JAMBE'));
+   if(!rir&&extra.length)tags.append(mk('span','ex-tag',extra.join(' · ')));
+   const note=String(ex[3]||'').replace(new RegExp('TEMPO\\s*'+String(tempo||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'').replace(/^[\s·+,–-]+|[\s·+,–-]+$/g,'');
+   if(note)tags.append(mk('span','ex-tag is-tech',note));
+   const last=[...history].reverse().flatMap(s=>(s.items||[]).filter(x=>x.name===ex[0]&&x.load!==''))[0];
+   const memo=mk('span','program-memo',last?'':ex[6]?'Charge de départ : '+ex[6]+' kg':'Charge à calibrer');
+   if(tags.childElementCount)section.append(tags);
+   section.append(stats);setsPanel.prepend(memo);
+   // Back-off : 85 % de la charge la plus lourde saisie sur l'exercice lourd juste avant.
+   if(/BACK-OFF/.test(ex[0])&&slides.length){
+    const heavy=slides[slides.length-1],base=memo.textContent;
+    const suggest=()=>{const max=Math.max(0,...[...heavy.querySelectorAll('input[aria-label^="Charge"]')].map(i=>numericValue(i.value)).filter(Number.isFinite));memo.textContent=max?'Conseillé (-15 %) : '+String(Math.round(max*.85*2)/2).replace('.',',')+' kg':base};
+    heavy.addEventListener('input',suggest);section.suggestBackoff=suggest;
+   }
+  }
+  const below=restTimer||Object.assign(document.createElement('p'),{className:'superset-note',textContent:'Superset : enchaîne sans repos'});
+  section.append(setsPanel,below);
+  if(window.heritageNotes)section.append(section.noteLine=window.heritageNotes.line(section,ex[0],window.heritageNotes.previous(history,ex[0],removeWeekdayLabels(w[0]).toUpperCase(),phaseSelect.value)));
+  track.append(section);slides.push(section);
+ });
+ function goTo(index){workoutSlideIndex=Math.max(0,Math.min(slides.length-1,index));persistSessionPosition();track.scrollTo({left:slides[workoutSlideIndex].offsetLeft-track.offsetLeft,behavior:'smooth'});updateNav()}
+ function updateNav(){count.textContent=(workoutSlideIndex+1)+' / '+slides.length+' exercices';fill.style.width=((workoutSlideIndex+1)/slides.length*100)+'%';$('save').hidden=true}
+ next.onclick=()=>$('save').click();
+ slides[slides.length-1]?.append(nav);
+ let scrollFrame=false;track.addEventListener('scroll',()=>{if(scrollFrame)return;scrollFrame=true;requestAnimationFrame(()=>{const center=track.scrollLeft+track.clientWidth/2;let nearest=0,best=Infinity;slides.forEach((slide,i)=>{const d=Math.abs(slide.offsetLeft+slide.offsetWidth/2-center);if(d<best){best=d;nearest=i}});workoutSlideIndex=nearest;persistSessionPosition();updateNav();scrollFrame=false})},{passive:true});
+ updateNav();
+ const resumeIndex=workoutSlideIndex;requestAnimationFrame(()=>goTo(resumeIndex));
+ const first=DATA.p[selected][3][0]?.[4].find(x=>DATA.ph[x[0]]===phaseSelect.value);$('phaseInfo').textContent=first?'Charges prescrites · phase sélectionnée.':'Saisis directement tes performances, série par série.';
+ restoreWorkoutDraft();
+ if(program)showWeekSuggestions(program,slides);
+ slides.forEach((slide,i)=>window.heritageGym?.apply(slide,w[3][i]));
+ slides.forEach(s=>s.suggestBackoff?.());
+}
+phaseSelect.onchange=()=>{saveWorkoutDraft();renderWorkout()};
+function renderHistory(){
+ const box=$('history');box.replaceChildren();
+ if(!history.length){const p=document.createElement('p');p.className='empty';p.textContent='Aucune séance enregistrée.';box.append(p);renderDashboard();return}
+ history.map((s,index)=>({s,index})).reverse().forEach(({s,index})=>{
+  const div=document.createElement('div');div.className='history';
+  const strong=document.createElement('strong');strong.textContent=(s.title||'Séance')+' · '+(s.date||'Date inconnue')+' · '+(s.phase||'Phase non précisée');
+  const p=document.createElement('p');p.textContent=s.kind==='running'?'Distance : '+(s.running?.km||'—')+' km · Temps : '+(s.running?.time||'—')+' · Allure moyenne : '+(s.running?.pace||'—')+' min/km'+(s.notes?'\nNotes : '+s.notes:''):(s.items||[]).map(x=>x.name+' — '+(Array.isArray(x.sets)&&x.sets.length?x.sets.map((set,i)=>'S'+(i+1)+' '+(set.load||'—')+' kg × '+(set.reps||'—')+' reps'+(window.heritageGym?.text(set)||'')).join(' | '):(x.load||'—')+' kg · '+(x.reps||'—')+' reps') ).join('\n')+(s.notes?'\nNotes : '+s.notes:'');
+  const actions=document.createElement('div');actions.className='history-actions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='Modifier cette séance';edit.onclick=()=>openHistoryEditor(index,div);
+  const summary=window.heritageEnd?.summary(s);if(summary)div.dataset.summary=summary;
+  const del=document.createElement('button');del.className='secondary';del.textContent='Supprimer';del.onclick=()=>{if(confirm('Supprimer définitivement cette séance ?')){history.splice(index,1);persist();renderHistory()}};
+  actions.append(edit,del);div.append(strong,p,actions);if(div.dataset.summary){const line=document.createElement('p');line.className='history-summary';line.textContent=div.dataset.summary;strong.after(line)}box.append(div);
+ });
+ renderDashboard();
+}
+function openHistoryEditor(index,container){
+ const session=history[index];if(!session)return;container.replaceChildren();
+ const heading=document.createElement('strong');heading.textContent='MODIFIER LA SÉANCE';
+ const meta=document.createElement('div');meta.className='history-edit-grid';
+ const title=document.createElement('input');title.value=session.title||'';title.placeholder='Nom de la séance';
+ const date=document.createElement('input');date.type='date';date.value=session.date||'';
+ const phase=document.createElement('select');DATA.ph.forEach(value=>{const o=document.createElement('option');o.value=value;o.textContent=value;phase.append(o)});if(session.phase&&!DATA.ph.includes(session.phase))phase.append(new Option(session.phase,session.phase));phase.value=session.phase||DATA.ph[0]||'';
+ meta.append(title,date,phase);container.append(heading,meta);if(session.kind==='running'){phase.style.display='none';}
+ const itemsBox=document.createElement('div');itemsBox.className='history-edit-items';const controls=[];let runningFields=null;
+ if(session.kind==='running'){const running=session.running||{};runningFields={};[['Distance (km)','km','number'],['Temps','time','text'],['Allure moyenne (min/km)','pace','text']].forEach(([label,key,type])=>{const l=document.createElement('label');l.textContent=label;const input=document.createElement('input');input.type=type;input.value=running[key]||'';if(type==='number'){input.min='0';input.step='0.01'}runningFields[key]=input;itemsBox.append(l,input)});}else (session.items||[]).forEach((item,itemIndex)=>{
+  const wrap=document.createElement('div');wrap.className='history-edit-item';
+  const name=document.createElement('strong');name.textContent=(window.heritageNotes?.label(item.name)??item.name)||('Exercice '+(itemIndex+1));wrap.append(name);
+  const table=document.createElement('table');table.className='sets entry-sets';
+  table.innerHTML='<thead><tr><th>Série</th><th>Charge</th><th>Reps</th><th>Note</th><th>✓</th></tr></thead>';
+  const body=document.createElement('tbody');const initial=Array.isArray(item.sets)&&item.sets.length?item.sets:[{load:item.load||'',reps:item.reps||'',note:item.note||'',done:item.done}];
+  initial.forEach((set,i)=>body.append(makeSetRow(i+1,set)));
+  table.append(body);wrap.append(table);
+  const add=document.createElement('button');add.type='button';add.className='secondary add-set';add.textContent='+ AJOUTER UNE SÉRIE';add.onclick=()=>body.append(makeSetRow(body.children.length+1,{}));wrap.append(add);
+  itemsBox.append(wrap);controls.push({item,body});
+ });
+ container.append(itemsBox);
+ const notes=document.createElement('textarea');notes.rows=2;notes.placeholder='Notes de séance';notes.value=session.notes||'';container.append(notes);
+ const actions=document.createElement('div');actions.className='history-actions';
+ const save=document.createElement('button');save.className='primary';save.textContent='ENREGISTRER LES MODIFICATIONS';
+ save.onclick=()=>{
+  session.title=title.value.trim()||'Séance';session.date=date.value;session.phase=session.kind==='running'?'Course':phase.value;session.notes=notes.value;
+  if(session.kind==='running'){session.running={km:runningFields.km.value.trim(),time:runningFields.time.value.trim(),pace:runningFields.pace.value.trim()};session.items=[{name:'Running',...session.running}]}else controls.forEach(c=>{const sets=[...c.body.children].map((row,i)=>({set:i+1,load:row._fields.load.value,reps:row._fields.reps.value,note:row._fields.note.value,done:row._fields.done.checked,extra:row._fields.extra||undefined,effort:row._fields.effort||undefined})).filter(x=>x.load!==''||x.reps!==''||x.note!==''||x.done||x.extra||x.effort);c.item.sets=sets;const last=[...sets].reverse().find(x=>x.load!==''||x.reps!=='')||{};c.item.load=last.load||'';c.item.reps=last.reps||'';c.item.note='';c.item.done=sets.length>0&&sets.every(x=>x.done)});
+  if(persist()){renderHistory();renderDashboard();}
+ };
+ const cancel=document.createElement('button');cancel.className='secondary';cancel.textContent='Annuler';cancel.onclick=renderHistory;
+ actions.append(save,cancel);container.append(actions);
+}
+function persist(){try{localStorage.setItem('partage-history-v1',JSON.stringify(history));window.dispatchEvent(new Event('heritage-saved'));return true}catch(e){alert('Enregistrement local impossible sur cet appareil.');return false}}
+
+
+function showExercise(name){
+ const selector=$('progressExercise');
+ if(![...selector.options].some(o=>o.value===name)){const o=document.createElement('option');o.value=name;selector.append(o)}
+ selector.value=name;renderDashboard();document.querySelector('.progress-tab[data-progress-tab="exercises"]').click();
+}
+function renderDashboard(){
+ const sessions=history.length;
+ const volume=history.reduce((n,s)=>n+(s.items||[]).reduce((m,x)=>m+(Array.isArray(x.sets)&&x.sets.length?x.sets.reduce((z,set)=>{const load=numericValue(set.load),reps=numericValue(set.reps);return z+(Number.isFinite(load)&&Number.isFinite(reps)?load*reps:0)+(window.heritageGym?.volume(set)||0)},0):(()=>{const load=numericValue(x.load),reps=numericValue(x.reps);return Number.isFinite(load)&&Number.isFinite(reps)?load*reps:0})()),0),0);
+ $('statSessions').textContent=sessions;const loadChanges=[...new Set(history.flatMap(s=>(s.items||[]).map(x=>x.name)))].map(name=>{const entries=exerciseHistory(name).filter(x=>Number.isFinite(x.load));return entries.length>1&&entries[0].load>0?((entries[entries.length-1].load-entries[0].load)/entries[0].load)*100:null}).filter(x=>x!==null);const avgChange=loadChanges.length?loadChanges.reduce((a,b)=>a+b,0)/loadChanges.length:0;$('statWeek').textContent=(avgChange>=0?'+':'')+Math.round(avgChange)+' %';$('statVolume').innerHTML=Math.round(volume).toLocaleString('fr-FR')+' <span class="stat-unit">kg</span>';
+ const selector=$('progressExercise');if(!selector.options.length){const exercises=[...new Set([...window.HERITAGE_CATALOG.map(e=>e.name),...Object.values(DATA.p).flatMap(w=>w[3].map(e=>e[0])),...history.flatMap(s=>(s.items||[]).map(x=>x.name))].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));exercises.forEach(name=>{const o=document.createElement('option');o.value=name;selector.append(o)})}
+ for(const o of selector.options)o.textContent=(window.heritageNotes?.label(o.value)??o.value);
+ const allNames=[...new Set(history.flatMap(s=>(s.items||[]).filter(x=>Number.isFinite(numericValue(x.load))).map(x=>x.name)))];const recBox=$('personalRecords');recBox.replaceChildren();const bestOf=name=>Math.max(...exerciseHistory(name).map(x=>x.load));const others=allNames.map(name=>({name,best:bestOf(name)})).sort((a,b)=>b.best-a.best);
+const records=others.slice(0,6);if(!others.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='Tes records apparaîtront après tes premières séances enregistrées.';recBox.append(empty)}else records.forEach(r=>{const row=document.createElement('button');row.type='button';row.className='record-item'+(r.pinned?' is-pinned':'');const nm=document.createElement('span');nm.textContent=(window.heritageNotes?.label(r.name)??r.name);const found=r.best==null?null:others.filter(o=>o.name===r.name).find(o=>o.best===r.best);const when=found&&exerciseHistory(found.name).find(x=>x.load===r.best);if(when){const d=document.createElement('small');d.textContent=historyDateKey(when.date).split('-').reverse().join('/');nm.append(d);row.onclick=()=>showExercise(found.name)}else row.disabled=true;const val=document.createElement('strong');val.textContent=r.best==null?'—':r.best+' kg'+(found?' ›':'');row.append(nm,val);recBox.append(row)});$('statDone').textContent=others.length;const name=selector.value||selector.options[0]?.value;const entries=history.flatMap(s=>(s.items||[]).filter(x=>x.name===name&&String(x.load||'').trim()!=='').map(x=>({date:s.date,load:parseFloat(String(x.load).replace(',','.')),reps:x.reps||'—'}))).filter(x=>Number.isFinite(x.load)).sort((a,b)=>a.date.localeCompare(b.date));
+ const chart=$('progressChart'),list=$('progressList');chart.replaceChildren();list.replaceChildren();
+ if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='Pas encore de charge enregistrée pour cet exercice. Renseigne tes charges pendant tes séances pour voir ta progression.';chart.append(p);return}
+ const vals=entries.map(x=>x.load),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min),W=320,H=150,pad=24;
+ const pts=entries.map((x,i)=>({x:pad+(entries.length===1?(W-2*pad)/2:i*(W-2*pad)/(entries.length-1)),y:H-pad-((x.load-min)/range)*(H-2*pad)}));
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','progress-chart');svg.setAttribute('role','img');svg.setAttribute('aria-label','Évolution des charges pour '+name);
+ const area=document.createElementNS(svg.namespaceURI,'polygon');area.setAttribute('points',pts.map(p=>p.x+','+p.y).join(' ')+' '+pts[pts.length-1].x+','+(H-pad)+' '+pts[0].x+','+(H-pad));area.setAttribute('fill','#9eb7d5');area.setAttribute('fill-opacity','.18');svg.append(area);const line=document.createElementNS(svg.namespaceURI,'polyline');line.setAttribute('points',pts.map(p=>p.x+','+p.y).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#f4f7fb');line.setAttribute('stroke-width','3');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');svg.append(line);
+ pts.forEach((p,i)=>{const dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.setAttribute('r','4');dot.setAttribute('fill','#f4f7fb');svg.append(dot);if(entries.length<=8){const t=document.createElementNS(svg.namespaceURI,'text');t.setAttribute('x',p.x);t.setAttribute('y',Math.max(12,p.y-10));t.setAttribute('text-anchor','middle');t.setAttribute('font-size','9');t.setAttribute('fill','#f4f7fb');t.textContent=entries[i].load+' kg';svg.append(t)}});chart.append(svg);window.heritageScrub?.(svg,pts.map((p,i)=>({x:p.x,y:p.y,text:String(entries[i].date).split('-').reverse().join('/')+' · '+entries[i].load+' kg × '+entries[i].reps})));
+ [...entries].reverse().slice(0,6).forEach(x=>{const row=document.createElement('div');row.className='progress-row';const d=document.createElement('span');d.textContent=x.date+' · '+x.reps+' reps';const v=document.createElement('strong');v.textContent=x.load+' kg';row.append(d,v);list.append(row)});
+}
+$('progressExercise').onchange=renderDashboard;
+
+try{const raw=JSON.parse(localStorage.getItem('partage-history-v1')||'[]');if(Array.isArray(raw))history=raw;}catch(e){}
+// Séance suspendue : la saisie reste dans le brouillon, on retient seulement où reprendre.
+const SUSPEND_KEY='partage-suspended-v1';
+function suspended(){try{const s=JSON.parse(localStorage.getItem(SUSPEND_KEY));return s&&(s.selected==='RUNNING'||DATA.p[s.selected])?s:null}catch(e){return null}}
+function leaveSession(view){
+ restTimers.current?.();sessionInProgress=false;workoutSlideIndex=0;
+ try{localStorage.removeItem(SESSION_STATE_KEY)}catch(e){}
+ document.body.classList.remove('session-selected');renderDays();setView(view);
+}
+function suspendSession(){
+ saveWorkoutDraft();
+ try{localStorage.setItem(SUSPEND_KEY,JSON.stringify({selected,phase:phaseSelect.value,index:workoutSlideIndex}))}catch(e){alert('Impossible de suspendre la séance sur cet appareil.');return}
+ window.heritageEnd?.pause(selected);leaveSession('home');
+}
+function resumeSession(){
+ const s=suspended();if(!s)return;
+ selected=s.selected;setPhases(selected);if([...phaseSelect.options].some(o=>o.value===s.phase))phaseSelect.value=s.phase;
+ try{localStorage.removeItem(SUSPEND_KEY)}catch(e){}
+ sessionInProgress=true;workoutSlideIndex=s.index||0;persistSessionPosition();setView('training');document.body.classList.add('session-selected');renderWorkout();
+}
+function cancelSession(){
+ try{const drafts=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');delete drafts[draftId()];localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts))}catch(e){}
+ window.heritageEnd?.cancel(selected);window.heritageGym?.clear(selected);rendered=null;$('exercises').replaceChildren();leaveSession('training');
+}
+// Après validation : brouillon supprimé, champs vidés, séance fermée.
+function finishSession(){
+ try{const drafts=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');delete drafts[draftId()];localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts))}catch(e){}
+ rendered=null;sessionInProgress=false;workoutSlideIndex=0;
+ try{localStorage.removeItem(SESSION_STATE_KEY)}catch(e){}
+ document.body.classList.remove('session-selected');
+ renderWorkout();rendered=null;renderDays();setView('home');
+}
+$('save').onclick=()=>{
+ if(selected==='RUNNING'){const km=$('runningKm')?.value.trim()||'',time=$('runningTime')?.value.trim()||'',pace=$('runningPace')?.value.trim()||'';if(!km||!time||!pace){alert('Renseigne la distance, le temps et l’allure moyenne.');return;}const imported=window.heritageRun.meta(km,time),extra=imported?{...(imported.hr?{hr:imported.hr}:{}),...(imported.ascent?{ascent:imported.ascent}:{})}:{};window.heritageRun.clear();history.push({title:'RUNNING',date:imported?.date||todayISO(),phase:'Course',kind:'running',running:{km,time,pace,...extra},items:[{name:'Running',km,time,pace}],notes:$('notes').value});if(persist()){renderHistory();try{const drafts=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');delete drafts[draftId()];localStorage.setItem(DRAFT_KEY,JSON.stringify(drafts))}catch(e){}finishSession();alert('Sortie running enregistrée sur cet appareil.')}else history.pop();return;}
+ const items=[...$('exercises').querySelectorAll('.exercise-slide')].map((el,i)=>{
+  const sets=[...el.querySelectorAll('.entry-set-row')].map((row,index)=>({set:index+1,load:row._fields.load.value,reps:row._fields.reps.value,note:row._fields.note.value,done:row._fields.done.checked,extra:row._fields.extra||undefined,effort:row._fields.effort||undefined}));
+  const filled=sets.filter(x=>x.load!==''||x.reps!==''||x.note!==''||x.done||x.extra||x.effort);
+  const best=[...filled].reverse().find(x=>x.load!==''||x.reps!=='')||{};
+  return {name:DATA.p[selected][3][i][0],comment:el._comment||undefined,load:best.load||'',reps:best.reps||'',note:'',done:filled.length>0&&filled.every(x=>x.done),sets:filled};
+ });
+ if(!items.some(x=>x.sets.length)){alert('Saisis au moins une série avant de valider la séance.');return;}
+ const entry={title:removeWeekdayLabels(DATA.p[selected][0])+(programOf(selected)?' · '+programOf(selected).name:''),date:todayISO(),phase:phaseSelect.value,items,notes:$('notes').value};
+ entry.time=window.heritageEnd.startedAt(selected)||new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ entry.duration=window.heritageEnd.stop(selected);
+ const meta=window.heritageGym?.meta(selected);if(meta){const {place,placeNote,form,preworkout,caffeine}=meta;Object.assign(entry,{place,placeNote,form,preworkout,caffeine});window.heritageGym.clear(selected)}
+ history.push(entry);
+ if(!persist()){history.pop();return;}
+ renderHistory();finishSession();window.heritageEnd.show(entry,()=>{if(persist())renderHistory()});
+};
+// Sauvegarde : toutes les données dans un fichier, à ranger dans Fichiers / iCloud.
+const BACKUP_DATE_KEY='partage-last-backup';
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}}
+function showBackupInfo(){
+ let d=null;try{d=localStorage.getItem(BACKUP_DATE_KEY)}catch(e){}
+ const gh=readStore('partage-github-backup',null);
+ $('githubToggle').textContent=gh?'DÉSACTIVER LA SAUVEGARDE AUTO':'ACTIVER LA SAUVEGARDE AUTO';
+ $('githubRestore').hidden=!gh;
+ const file=d?'Dernier export : '+new Date(d).toLocaleDateString('fr-FR'):'Aucun export pour le moment.';
+ const auto=!gh?'':gh.error||(gh.date?'Sauvegarde auto : '+new Date(gh.date).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Sauvegarde auto en attente.');
+ $('backupInfo').textContent=auto?auto+' · '+file:file;
+ const last=[d,gh?.date].filter(Boolean).map(x=>new Date(x)).sort((a,b)=>b-a)[0];
+ $('lastBackup').textContent=last?last.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Aucune';
+ document.querySelector('.nav-item[data-view=profile]').classList.toggle('backup-alert',!!gh?.error);
+}
+$('backupExport').onclick=async()=>{
+ const now=new Date();
+ const text=JSON.stringify({app:'HERITAGE',version:1,date:now.toISOString(),history:readStore('partage-history-v1',[]),drafts:readStore(DRAFT_KEY,{}),plan:readStore('partage-month-plan-v1',{}),body:readBody(),planWeek:readStore('partage-plan-week',null),custom:readCustom(),renames:readStore('partage-renames-v1',{}),cycleDays:readStore('partage-cycle-days-v1',{})});
+ const file=new File([text],'heritage-sauvegarde-'+todayISO()+'.json',{type:'application/json'});
+ const done=()=>{try{localStorage.setItem(BACKUP_DATE_KEY,now.toISOString())}catch(e){}showBackupInfo()};
+ if(navigator.canShare?.({files:[file]})){
+  try{await navigator.share({files:[file]});done();return}catch(e){if(e.name==='AbortError')return}
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);done();
+};
+$('backupImport').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async()=>{
+ const file=$('backupFile').files[0];$('backupFile').value='';if(!file)return;
+ let data;try{data=JSON.parse(await file.text())}catch(e){}
+ restoreData(data);
+};
+const readBody=()=>{const b=readStore('partage-body-v1',null);return {weights:b?.weights||[],measures:b?.measures||[],baths:b?.baths||[]}};
+// Pesées et relevés présents dans la sauvegarde mais absents de ce téléphone (une entrée par date).
+const missingBody=(data,key)=>{const known=new Set(readBody()[key].map(x=>x.date));return (Array.isArray(data.body?.[key])?data.body[key]:[]).filter(x=>x&&typeof x.date==='string'&&!known.has(x.date)&&(key==='weights'?Number.isFinite(x.kg):key==='baths'||isObject(x.values)))};
+const missingPrograms=data=>{const known=readCustom().programs;return Object.entries(data.custom?.programs||{}).filter(([id,p])=>!known[id]&&p&&Array.isArray(p.sessions))};
+const missingCustom=data=>{const known=readCustom().sessions;return Object.entries(data.custom?.sessions||{}).filter(([id,v])=>!known[id]&&v&&Array.isArray(v.exercises))};
+const isObject=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function isBackup(data){return !!data&&data.app==='HERITAGE'&&Array.isArray(data.history)&&data.history.every(isObject)&&isObject(data.drafts)&&isObject(data.plan)}
+function missingSessions(data){const known=new Set(readStore('partage-history-v1',[]).map(x=>JSON.stringify(x)));return data.history.filter(x=>!known.has(JSON.stringify(x)))}
+// Fusion : rien de ce qui est déjà sur le téléphone n'est effacé ni remplacé.
+function restoreData(data,beforeReload){
+ if(!isBackup(data)){alert('Ce fichier n’est pas une sauvegarde HÉRITAGE.');return}
+ const added=missingSessions(data);
+ const weights=missingBody(data,'weights'),measures=missingBody(data,'measures'),baths=missingBody(data,'baths');
+ if(!confirm('Restaurer cette sauvegarde ? '+added.length+' séance(s), '+weights.length+' pesée(s) et '+measures.length+' relevé(s), '+baths.length+' bain(s) froid(s) à ajouter. Les données déjà présentes sont conservées.'))return;
+ const merged=[...readStore('partage-history-v1',[]),...added].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+ try{
+  localStorage.setItem('partage-history-v1',JSON.stringify(merged));
+  localStorage.setItem('partage-renames-v1',JSON.stringify({...(isObject(data.renames)?data.renames:{}),...readStore('partage-renames-v1',{})}));
+  localStorage.setItem('partage-cycle-days-v1',JSON.stringify({...(isObject(data.cycleDays)?data.cycleDays:{}),...readStore('partage-cycle-days-v1',{})}));
+  const custom=readCustom();
+  localStorage.setItem('partage-custom-v1',JSON.stringify({sessions:{...Object.fromEntries(missingCustom(data)),...custom.sessions},exercises:[...new Set([...custom.exercises,...(data.custom?.exercises||[])])],folders:[...new Set([...custom.folders,...(data.custom?.folders||[])])],programs:{...Object.fromEntries(missingPrograms(data)),...custom.programs}}));
+  const body=readBody(),byDate=(a,b)=>a.date.localeCompare(b.date);
+  localStorage.setItem('partage-body-v1',JSON.stringify({weights:[...body.weights,...weights].sort(byDate),measures:[...body.measures,...measures].sort(byDate),baths:[...body.baths,...baths].sort(byDate)}));
+  localStorage.setItem(DRAFT_KEY,JSON.stringify({...data.drafts,...readStore(DRAFT_KEY,{})}));
+  localStorage.setItem('partage-month-plan-v1',JSON.stringify({...data.plan,...readStore('partage-month-plan-v1',{})}));
+ }catch(e){alert('Restauration impossible sur cet appareil.');return}
+ rendered=null; // empêche le rechargement d'écraser un brouillon restauré
+ beforeReload?.();
+ alert('Sauvegarde restaurée.');location.reload();
+}
+
+// Sauvegarde automatique dans un dépôt GitHub privé. La clé reste sur ce téléphone et n'est jamais exportée.
+const GH_KEY='partage-github-backup',GH_FILE='heritage-sauvegarde.json';
+const ghState=()=>readStore(GH_KEY,null);
+function ghStore(patch){const s=ghState();if(s)try{localStorage.setItem(GH_KEY,JSON.stringify({...s,...patch}))}catch(e){}}
+let ghRepo=ghState()?.repo||'';
+async function ghApi(token,path,options={}){
+ const r=await fetch('https://api.github.com/repos/'+ghRepo+path,{...options,cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+ if(r.status===404&&options.missingOk)return null;
+ if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}
+ return r.json();
+}
+const toBase64=text=>{let bin='';new TextEncoder().encode(text).forEach(c=>bin+=String.fromCharCode(c));return btoa(bin)};
+const fromBase64=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const hash=text=>{let h=5381;for(let i=0;i<text.length;i++)h=(h*33^text.charCodeAt(i))>>>0;return text.length+':'+h};
+const localData=()=>({history:readStore('partage-history-v1',[]),drafts:readStore(DRAFT_KEY,{}),plan:readStore('partage-month-plan-v1',{}),body:readBody(),planWeek:readStore('partage-plan-week',null),custom:readCustom(),renames:readStore('partage-renames-v1',{}),cycleDays:readStore('partage-cycle-days-v1',{})});
+async function ghRemote(token){
+ const meta=await ghApi(token,'/contents/'+GH_FILE,{missingOk:true});if(!meta)return null;
+ const blob=await ghApi(token,'/git/blobs/'+meta.sha);
+ let data;try{data=JSON.parse(fromBase64(blob.content))}catch(e){}
+ return {sha:meta.sha,data};
+}
+function ghErrorText(e){
+ if(e.status===401)return 'Clé refusée ou expirée : reconnecte la sauvegarde.';
+ if(e.status===403||e.status===404)return 'La clé n’a pas accès au dépôt (droit « Contents » en écriture requis).';
+ return 'Envoi en attente : pas de réseau ou GitHub indisponible.';
+}
+let ghRunning=false,ghAgain=false,ghTimer=0;
+async function ghSync(){
+ const state=ghState();if(!state)return;
+ if(ghRunning){ghAgain=true;return}
+ const data=localData(),signature=hash(JSON.stringify(data));
+ if(signature===state.signature&&!state.error)return;
+ ghRunning=true;
+ try{
+  const remote=await ghRemote(state.token);
+  // Fichier écrit par un autre appareil (ou avant réinstallation) : ne jamais l'écraser s'il contient plus de séances.
+  if(remote&&remote.sha!==state.sha&&(!isBackup(remote.data)||missingSessions(remote.data).length||missingBody(remote.data,'weights').length||missingBody(remote.data,'measures').length||missingBody(remote.data,'baths').length||missingCustom(remote.data).length||missingPrograms(remote.data).length)){
+   ghStore({error:'GitHub contient des données absentes de ce téléphone : touche « Restaurer depuis GitHub ».'});
+  }else{
+   const text=JSON.stringify({app:'HERITAGE',version:1,date:new Date().toISOString(),...data});
+   const result=await ghApi(state.token,'/contents/'+GH_FILE,{method:'PUT',body:JSON.stringify({message:'Sauvegarde '+todayISO(),content:toBase64(text),...(remote?{sha:remote.sha}:{})})});
+   ghStore({sha:result.content.sha,signature,date:new Date().toISOString(),error:''});
+  }
+ }catch(e){ghStore({error:ghErrorText(e)})}
+ ghRunning=false;showBackupInfo();
+ if(ghAgain){ghAgain=false;ghSync()}
+}
+const ghSoon=()=>{clearTimeout(ghTimer);ghTimer=setTimeout(ghSync,1500)};
+$('githubToggle').onclick=async()=>{
+ if(ghState()){if(confirm('Désactiver la sauvegarde automatique sur ce téléphone ?')){localStorage.removeItem(GH_KEY);showBackupInfo()}return}
+ const repo_=(prompt('Ton dépôt GitHub privé, sous la forme compte/depot :')||'').trim().replace(/^https:\/\/github\.com\//,'').replace(/(\.git)?\/?$/,'');if(!repo_)return;
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo_)){alert('Écris-le sous la forme compte/depot.');return}
+ const token=(prompt('Colle ta clé d’accès à ce dépôt :')||'').trim();if(!token)return;
+ ghRepo=repo_;
+ try{
+  const repo=await ghApi(token,'');
+  if(!repo.private){alert('Ce dépôt est public : rends-le privé avant d’y envoyer tes données.');return}
+  localStorage.setItem(GH_KEY,JSON.stringify({token,repo:ghRepo}));
+ }catch(e){alert(e.status?ghErrorText(e):'Connexion à GitHub impossible. Vérifie le réseau.');return}
+ await ghSync();showBackupInfo();
+ alert(ghState().error||'Sauvegarde automatique activée.');
+};
+$('githubRestore').onclick=async()=>{
+ const state=ghState();if(!state)return;
+ let remote;try{remote=await ghRemote(state.token)}catch(e){alert(ghErrorText(e));return}
+ if(!remote){alert('Aucune sauvegarde sur GitHub pour le moment.');return}
+ restoreData(remote.data,()=>ghStore({sha:remote.sha,signature:'',error:''}));
+};
+window.addEventListener('heritage-saved',ghSoon);
+window.addEventListener('online',ghSync);
+document.addEventListener('visibilitychange',ghSync);
+showBackupInfo();
+ghSoon();
+window.HERITAGE_GUIDE={t:DATA.t,i:DATA.i};window.dispatchEvent(new Event('heritage-guide'));renderDays();renderWorkout();renderHistory();renderDashboard();showActive();
+
+/* Navigation principale HÉRITAGE */
+let homeMonthCursor=new Date();homeMonthCursor=new Date(homeMonthCursor.getFullYear(),homeMonthCursor.getMonth(),1);
+let homeAssignments={};try{homeAssignments=JSON.parse(localStorage.getItem('partage-month-plan-v1')||'{}')||{}}catch(e){}
+function homeDateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function monthSessionLabel(value){
+ if(value==='RUNNING')return 'RUNNING';
+ if(value==='Repos')return 'REPOS';
+ if(['PUSH','PULL','LEGS','UPPER','LOWER'].includes(value))return value;
+ if(String(value).startsWith('custom:'))return DATA.p[value]?.[0]||'Séance';
+ if(String(value).startsWith('prog:')&&!DATA.p[value])return 'SÉANCE';
+ return monthCalendarWorkoutLabel(DATA.p[value]?removeWeekdayLabels(DATA.p[value][0]):value);
+}
+function historyDateKey(value){
+ if(value instanceof Date&&!Number.isNaN(value.getTime()))return homeDateKey(value);
+ const raw=String(value??'').trim();
+ // Les dates d'historique sont stockées en YYYY-MM-DD : ne pas les parser
+ // avec new Date(), qui peut les décaler d'un jour selon le fuseau horaire.
+ if(raw.length>=10&&raw[4]==='-'&&raw[7]==='-')return raw.slice(0,10);
+ const parts=raw.split(/[/.]/);
+ if(parts.length===3&&parts[2].length===4){
+  const day=parts[0].padStart(2,'0'),month=parts[1].padStart(2,'0'),year=parts[2];
+  return year+'-'+month+'-'+day;
+ }
+ const parsed=new Date(raw);
+ if(Number.isNaN(parsed.getTime()))return '';
+ return homeDateKey(parsed);
+}
+function isRecordedRunningSession(session){
+ if(!session||typeof session!=='object')return false;
+ const title=String(session.title||session.name||'').trim().toUpperCase();
+ const kind=String(session.kind||'').trim().toLowerCase();
+ if(kind==='running'||title==='RUNNING')return true;
+ if(session.running&&typeof session.running==='object'&&(session.running.km||session.running.time||session.running.pace))return true;
+ return Array.isArray(session.items)&&session.items.some(item=>String(item?.name||'').trim().toUpperCase()==='RUNNING'&&(item.km||item.time||item.pace));
+}
+function monthCalendarWorkoutLabel(value){
+ const label=String(value||'').trim();
+ const upper=label.toUpperCase();
+ if(label.endsWith(' · Ma séance'))return label.slice(0,-' · Ma séance'.length);
+ if(/^PUSH\b/.test(upper))return 'PUSH';
+ if(/^PULL\b/.test(upper))return 'PULL';
+ if(/^LEGS\b/.test(upper))return 'LEGS';
+ if(/^UPPER\b/.test(upper))return 'UPPER';
+ if(/^LOWER\b/.test(upper))return 'LOWER';
+ return label.split(' · ')[0];
+}
+let monthPickerOverlay=null;
+function closeMonthSessionPicker(){
+ if(monthPickerOverlay){monthPickerOverlay.remove();monthPickerOverlay=null;}
+}
+function readMonthAssignment(value){
+ if(value&&typeof value==='object')return {session:typeof value.session==='string'?value.session:'',running:!!value.running,label:typeof value.label==='string'?value.label:''};
+ if(value==='RUNNING')return {session:'',running:true};
+ return {session:typeof value==='string'?value:'',running:false};
+}
+function saveMonthAssignment(key,value){
+ const clean={session:value.session||'',running:!!value.running};
+ if(value.label)clean.label=value.label;
+ if(!clean.session&&!clean.running&&!clean.label)delete homeAssignments[key];
+ else homeAssignments[key]=clean;
+ try{localStorage.setItem('partage-month-plan-v1',JSON.stringify(homeAssignments));window.dispatchEvent(new Event('heritage-saved'));return true;}
+ catch(e){alert('Impossible d’enregistrer le calendrier sur cet appareil.');return false;}
+}
+// Bains d'eau froide : un par jour, rangés avec les mensurations.
+function bodyStore(){try{const d=JSON.parse(localStorage.getItem('partage-body-v1'));return {weights:d?.weights||[],measures:d?.measures||[],baths:d?.baths||[]}}catch(e){return {weights:[],measures:[],baths:[]}}}
+const findBath=key=>bodyStore().baths.find(b=>b.date===key);
+function saveBath(key,bath){
+ const data=bodyStore();data.baths=data.baths.filter(b=>b.date!==key);
+ if(bath)data.baths.push({date:key,...bath});
+ data.baths.sort((a,b)=>a.date.localeCompare(b.date));
+ try{localStorage.setItem('partage-body-v1',JSON.stringify(data));window.dispatchEvent(new Event('heritage-saved'));return true}
+ catch(e){alert('Impossible d’enregistrer le bain froid sur cet appareil.');return false}
+}
+function bathBox(key){
+ const box=document.createElement('div');box.className='bath-box';
+ const toggle=document.createElement('label');toggle.className='bath-toggle';
+ const input=document.createElement('input');input.type='checkbox';
+ const name=document.createElement('strong');name.textContent='BAIN FROID';
+ toggle.append(input,name);
+ const fields=document.createElement('div');fields.className='bath-fields';
+ const make=(label,unit)=>{const wrap=document.createElement('label'),small=document.createElement('small'),i=document.createElement('input');small.textContent=unit;i.type='text';i.inputMode='decimal';i.autocomplete='off';i.placeholder='–';i.setAttribute('aria-label',label);
+  // Au toucher, le champ se vide pour ressaisir ; sans saisie, l'ancienne valeur revient.
+  let old='',typed=false;i.addEventListener('focus',()=>{old=i.value;typed=false;i.placeholder=old||'–';i.value=''});i.addEventListener('input',()=>{typed=true});i.addEventListener('blur',()=>{if(!typed)i.value=old;i.placeholder='–'});wrap.append(i,small);fields.append(wrap);return i};
+ const temp=make('Température de l’eau','°C'),min=make('Durée du bain','min');
+ const parse=v=>{const n=Number(v.trim().replace(',','.'));return v.trim()&&n>=0&&n<=120?Math.round(n*10)/10:null};
+ const show=v=>v==null?'':String(v).replace('.',',');
+ const bath=findBath(key);input.checked=!!bath;temp.value=show(bath?.temp);min.value=show(bath?.min);
+ const sync=()=>{enableFields(fields,input.checked);box.classList.toggle('is-active',input.checked)};
+ const store=()=>saveBath(key,input.checked?{temp:parse(temp.value),min:parse(min.value)}:null);
+ input.onchange=()=>{if(!store())input.checked=!input.checked;sync();renderHomeMonth()};
+ // Un champ vidé par le toucher mais pas encore retapé garde sa valeur enregistrée.
+ temp.oninput=min.oninput=()=>{const saved=findBath(key)||{};saveBath(key,{temp:temp===document.activeElement?parse(temp.value):saved.temp??null,min:min===document.activeElement?parse(min.value):saved.min??null})};
+ sync();box.append(toggle,fields);typingZone(box);return box;
+}
+// Saisie : pas de clavier iPhone (il cacherait le bas de la fiche), un pavé numérique prend la place des séances.
+function keypad(input){
+ const overlay=input.closest('.month-picker-overlay'),grid=overlay.querySelector('.month-session-options');
+ let pad=overlay.querySelector('.day-keypad');
+ if(!pad){
+  pad=document.createElement('div');pad.className='day-keypad';
+  ['1','2','3','⌫','4','5','6',',','7','8','9','0','OK'].forEach(k=>{
+   const b=document.createElement('button');b.type='button';b.textContent=k;b.dataset.key=k;if(k==='⌫')b.setAttribute('aria-label','Effacer');
+   b.addEventListener('pointerdown',e=>e.preventDefault());
+   b.onclick=()=>{
+    const field=document.activeElement;if(!field?.matches('.month-picker-sheet input[type=text]'))return;
+    if(k==='OK'){field.blur();return}
+    if(k===','&&(field.value.includes(',')||field.value.includes(':')))return;
+    field.value=k==='⌫'?field.value.slice(0,-1):field.value+k;field.dispatchEvent(new Event('input',{bubbles:true}));
+   };
+   pad.append(b);
+  });
+  overlay.append(pad);
+ }
+ const at=grid.getBoundingClientRect(),base=overlay.getBoundingClientRect();
+ Object.assign(pad.style,{left:at.left-base.left+'px',top:at.top-base.top+'px',width:at.width+'px',height:at.height+'px'});
+ pad.querySelector('[data-key=","]').disabled=input.inputMode==='none'&&input.dataset.digits==='1';
+ overlay.classList.add('is-keypad');
+}
+function typingZone(box){
+ const isField=el=>el?.matches?.('.month-picker-sheet input[type=text]');
+ box.querySelectorAll('input[type=text]').forEach(i=>{i.dataset.digits=i.inputMode==='numeric'?'1':'';i.inputMode='none'});
+ box.addEventListener('touchend',e=>{if(isField(e.target)&&e.target!==document.activeElement){e.preventDefault();e.target.focus({preventScroll:true})}});
+ box.addEventListener('focusin',e=>{if(isField(e.target))keypad(e.target)});
+ box.addEventListener('focusout',()=>{const overlay=box.closest('.month-picker-overlay');setTimeout(()=>{if(overlay&&!isField(document.activeElement))overlay.classList.remove('is-keypad')},0)});
+}
+// Les champs restent toujours à leur place ; décoché, ils sont seulement grisés.
+function enableFields(box,on){box.classList.toggle('is-off',!on);box.querySelectorAll('input').forEach(i=>{i.disabled=!on})}
+// Course du jour : distance, temps et allure saisis directement depuis le calendrier.
+const findRun=key=>history.find(s=>historyDateKey(s.date)===key&&isRecordedRunningSession(s));
+function saveRun(key,running){
+ const before=history,old=findRun(key),empty=!running.km&&!running.time&&!running.pace;
+ if(!old&&empty)return true;
+ if(empty&&!old.notes)history=history.filter(s=>s!==old);
+ else{
+  const entry={...(old||{title:'RUNNING',date:key,phase:'Course',notes:''}),kind:'running',running,items:[{name:'Running',...running}]};
+  history=old?history.map(s=>s===old?entry:s):[...history,entry];
+ }
+ if(!persist()){history=before;return false}
+ return true;
+}
+// Chiffres tapés au pavé numérique : 4230 devient 42:30, 10530 devient 1:05:30.
+function clockText(value){
+ const d=value.replace(/\D/g,'').slice(0,6);
+ if(d.length<3)return d;
+ return d.length<5?d.slice(0,-2)+':'+d.slice(-2):d.slice(0,-4)+':'+d.slice(-4,-2)+':'+d.slice(-2);
+}
+function runBox(key){
+ const box=document.createElement('div');box.className='run-fields';
+ const make=(label,unit,mode,placeholder)=>{const wrap=document.createElement('label'),small=document.createElement('small'),i=document.createElement('input');small.textContent=unit;i.type='text';i.inputMode=mode;i.autocomplete='off';i.placeholder=placeholder;i.setAttribute('aria-label',label);wrap.append(small,i);box.append(wrap);return i};
+ const km=make('Distance en kilomètres','KM','decimal','–'),time=make('Temps de course','TEMPS','numeric','mm:ss'),pace=make('Allure en minutes par kilomètre','ALLURE /KM','numeric','auto');
+ const run=findRun(key)?.running||{};
+ km.value=String(run.km||'').replace('.',',');time.value=run.time||'';pace.value=run.pace||'';
+ const seconds=v=>v.split(':').reduce((t,n)=>t*60+Number(n),0);
+ let manualPace=!!run.pace;
+ const autoPace=()=>{
+  if(manualPace)return;
+  const d=Number(km.value.replace(',','.')),t=time.value.includes(':')?seconds(time.value):0;
+  const p=d>0&&t>0?Math.round(t/d):0;
+  pace.value=p?Math.floor(p/60)+':'+String(p%60).padStart(2,'0'):'';
+ };
+ const store=()=>saveRun(key,{km:km.value.trim().replace(',','.'),time:time.value,pace:pace.value});
+ km.oninput=()=>{autoPace();store()};
+ time.oninput=()=>{time.value=clockText(time.value);autoPace();store()};
+ pace.oninput=()=>{pace.value=clockText(pace.value);manualPace=!!pace.value;store()};
+ box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.contains(document.activeElement)){renderHomeMonth();renderHistory()}},0));
+ typingZone(box);return box;
+}
+// Logos des séances : un corps, les muscles travaillés en bleu.
+function muscleIcons(){
+ const off='rgba(255,255,255,.2)',on='#4ea2ff';
+ const body=(lit,extra='')=>'<svg viewBox="0 0 48 60" aria-hidden="true"><circle cx="24" cy="6" r="4.600" fill="'+off+'"/>'+[
+  ['sh','M17 12q-7 0-8 7l6 1zM31 12q7 0 8 7l-6 1z'],['ch','M18 12h5.400v9q-6 1-7-3zM30 12h-5.400v9q6 1 7-3z'],['arm','M9 20.500l5 .8-3 13-3.600-.8zM39 20.500l-5 .8 3 13 3.600-.8z'],
+  ['ab','M17 22q7 2 14 0l-1 10H18z'],['hip','M18 33h12l1.500 5.500h-15z'],['th','M16.300 39.500h7.200l-1 11h-4.700zM31.700 39.500h-7.200l1 11h4.700z'],['ca','M18 51.500h4.500l-.8 8h-2.600zM30 51.500h-4.500l.8 8h2.600z']
+ ].map(([k,d])=>'<path d="'+d+'" fill="'+(lit.includes(k)?on:off)+'"/>').join('')+extra+'</svg>';
+ return {PUSH:body(['sh','ch']),
+  PULL:body(['sh','arm'],'<path d="M18 12h12l5.500 8.500-7 12.500h-9l-7-12.500z" fill="'+on+'"/><path d="M24 12v21" stroke="#0f2340" stroke-width="1.300"/>'),
+  LEGS:body(['th','ca']),UPPER:body(['sh','ch','arm','ab']),LOWER:body(['hip','th','ca']),Repos:body([])};
+}
+function openMonthSessionPicker(key,date){
+ closeMonthSessionPicker();
+ let current=readMonthAssignment(homeAssignments[key]);
+ const overlay=document.createElement('div');overlay.className='month-picker-overlay';
+ // Ne fermer que si le doigt s'est posé sur le fond : la fiche peut remonter entre l'appui et le relâchement.
+ let onBackdrop=false;overlay.addEventListener('pointerdown',event=>{onBackdrop=event.target===overlay;});
+ overlay.addEventListener('click',event=>{if(onBackdrop&&event.target===overlay)closeMonthSessionPicker();});
+ const sheet=document.createElement('section');sheet.className='month-picker-sheet';sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','monthPickerTitle');
+ const top=document.createElement('div');top.className='month-picker-top';
+ const copy=document.createElement('div');copy.className='month-picker-copy';
+ const eyebrow=document.createElement('span');eyebrow.className='month-picker-eyebrow';eyebrow.textContent='PLANIFICATION LIBRE';
+ const title=document.createElement('h2');title.id='monthPickerTitle';title.textContent='Choisir une séance';
+ const subtitle=document.createElement('p');subtitle.textContent=date.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ copy.append(eyebrow,title,subtitle);
+ // Nom affiché dans le calendrier pour ce jour seulement.
+ // Même ordre que la case du calendrier : ma séance effectuée, puis la prévue, puis l'effectuée.
+ const done=(history||[]).filter(s=>historyDateKey(s.date)===key&&!isRecordedRunningSession(s));
+ const own=done.filter(s=>String(s.title||'').endsWith(' · Ma séance')).map(s=>monthCalendarWorkoutLabel(s.title)).pop();
+ const usual=own||(current.session?monthSessionLabel(current.session):'')||done.map(s=>monthCalendarWorkoutLabel(s.title||s.name||'Séance'))[0]||'';
+ if(usual&&usual!=='Repos'){
+  const rename=document.createElement('button');rename.type='button';rename.className='month-day-rename';rename.textContent='✎ '+(current.label||usual);rename.setAttribute('aria-label','Modifier le nom dans le calendrier');
+  rename.onclick=()=>{
+   const value=prompt('Nom dans le calendrier (laisser vide pour revenir à « '+usual+' »)',current.label||usual);
+   if(value===null)return;
+   const next=value.replace(/\s+/g,' ').trim().slice(0,30);
+   current.label=next===usual?'':next;
+   if(!saveMonthAssignment(key,current))return;
+   rename.textContent='✎ '+(current.label||usual);renderHomeMonth();
+  };
+  copy.append(rename);
+ }
+ const close=document.createElement('button');close.type='button';close.className='month-picker-close';close.setAttribute('aria-label','Fermer');close.textContent='×';close.onclick=closeMonthSessionPicker;
+ top.append(copy,close);
+ const intro=document.createElement('p');intro.className='month-picker-intro';intro.textContent='Sélectionne ta séance. Running reste indépendant.';
+ const runningToggle=document.createElement('label');runningToggle.className='month-running-toggle';
+ const runningInput=document.createElement('input');runningInput.type='checkbox';runningInput.checked=current.running||!!findRun(key);
+ const runFields=runBox(key);enableFields(runFields,runningInput.checked);
+ const runningCopy=document.createElement('span');runningCopy.className='month-running-toggle-copy';
+ const runningTitle=document.createElement('strong');runningTitle.textContent='RUNNING';
+  runningCopy.append(runningTitle);runningToggle.append(runningInput,runningCopy);
+ runningInput.addEventListener('change',()=>{
+  const recordedRun=findRun(key);
+  if(!runningInput.checked&&recordedRun){
+   if(!confirm('Supprimer la course enregistrée ce jour ?')){runningInput.checked=true;return}
+   const before=history;history=history.filter(s=>s!==recordedRun);
+   if(!persist()){history=before;runningInput.checked=true;return}
+   renderHistory();runFields.querySelectorAll('input').forEach(i=>i.value='');
+  }
+  current.running=runningInput.checked;
+  if(!saveMonthAssignment(key,current)){runningInput.checked=!runningInput.checked;current.running=runningInput.checked;return;}
+  renderHomeMonth();updateRunningToggleState();
+  enableFields(runFields,runningInput.checked);
+ });
+ const grid=document.createElement('div');grid.className='month-session-options';
+ const icons=muscleIcons();
+ const mine=currentProgram()?.sessions.slice(0,7)||['PUSH','PULL','LEGS','UPPER','LOWER'],options=[...mine,'Repos'];
+ function updateRunningToggleState(){runningToggle.classList.toggle('is-active',runningInput.checked);}
+ options.forEach(value=>{
+  const button=document.createElement('button');button.type='button';button.className='month-session-option'+(value.startsWith('custom:')?' is-custom':'')+(current.session===value?' is-selected':'')+(value==='Repos'?' is-rest-option':'');
+  const icon=document.createElement('span');icon.className='month-option-icon';const kind=icons[value]?value:String(DATA.p[value]?.[0]||'').toUpperCase().match(/PUSH|PULL|LEGS|UPPER|LOWER/)?.[0];if(icons[kind])icon.innerHTML=icons[kind];else icon.textContent='＋';
+  const info=document.createElement('span');info.className='month-option-copy';
+  const name=document.createElement('strong');name.textContent=value==='Repos'?'REPOS':value.startsWith('custom:')?readCustom().sessions[value].name:DATA.p[value]?removeWeekdayLabels(DATA.p[value][0]).toUpperCase():value;
+  info.append(name);
+  const mark=document.createElement('span');mark.className='month-option-mark';mark.textContent=current.session===value?'✓':'›';
+  button.append(icon,info,mark);
+  button.onclick=()=>{
+   if(value!==current.session)current.label='';
+   current.session=value;
+   if(!saveMonthAssignment(key,current))return;
+   closeMonthSessionPicker();renderHomeMonth();
+  };
+  grid.append(button);
+ });
+ const dayHistory=(history||[]).map((session,index)=>({session,index})).filter(entry=>historyDateKey(entry.session.date)===key);
+ const dayWorkouts=dayHistory.filter(entry=>!isRecordedRunningSession(entry.session));
+ const dayRuns=dayHistory.filter(entry=>isRecordedRunningSession(entry.session));
+ const activityLinks=document.createElement('div');activityLinks.className='month-day-history-links';
+ function showDayHistory(entries,type){
+  const detail=document.createElement('div');detail.className='month-day-history-detail';
+  const back=document.createElement('button');back.type='button';back.className='month-day-history-back';back.textContent='← RETOUR AUX OPTIONS';back.onclick=()=>{detail.remove();sheet.classList.remove('is-history-view');sheet.querySelector('.month-day-history-links')?.removeAttribute('hidden');top.hidden=false;intro.hidden=false;grid.hidden=false;runningToggle.hidden=false;sheet.querySelector('.month-picker-footer')?.removeAttribute('hidden');};
+  sheet.classList.add('is-history-view');
+  entries.forEach(({session,index})=>{
+   const card=document.createElement('article');card.className='month-day-history-card';
+   const heading=document.createElement('h3');heading.textContent=type==='running'?'SORTIE RUNNING':(current.label||session.title||'SÉANCE').toUpperCase();card.append(heading);
+   if(type==='running'){
+    const run=session.running||{};
+    const metrics=document.createElement('div');metrics.className='month-day-running-metrics';
+    [['DISTANCE',(run.km||session.items?.[0]?.km||'—')+' km'],['TEMPS',run.time||session.items?.[0]?.time||'—'],['ALLURE',((run.pace||session.items?.[0]?.pace)||'—')+' min/km']].forEach(([label,value])=>{const item=document.createElement('div');const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);metrics.append(item);});
+    card.append(metrics);
+   }else{
+    (session.items||[]).forEach(item=>{
+     const exercise=document.createElement('div');exercise.className='month-day-history-exercise';
+     const name=document.createElement('strong');name.textContent=(window.heritageNotes?.label(item.name)??item.name)||'Exercice';exercise.append(name);if(item.comment){const c=document.createElement('p');c.className='month-day-history-meta';c.textContent='✎ '+item.comment;exercise.append(c)}
+     const sets=Array.isArray(item.sets)&&item.sets.length?item.sets:[{load:item.load,reps:item.reps,done:item.done,note:item.note}];
+     const list=document.createElement('ul');sets.forEach((set,i)=>{const li=document.createElement('li');li.textContent='Série '+(i+1)+' : '+(set.load||'—')+' kg × '+(set.reps||'—')+' reps'+(window.heritageGym?.text(set)||'')+(set.done?' · Validée':'')+(set.note?' · '+set.note:'');const felt=window.heritageNotes?.effort(set.effort);if(felt)li.append(' ',felt);list.append(li);});exercise.append(list);card.append(exercise);
+    });
+   }
+   const summary=window.heritageEnd?.summary(session);if(summary){const line=document.createElement('p');line.className='month-day-history-meta';line.textContent=summary;card.append(line);}
+   if(session.phase){const phase=document.createElement('p');phase.className='month-day-history-meta';phase.textContent='Phase : '+session.phase;card.append(phase);}
+   if(session.notes){const notes=document.createElement('p');notes.className='month-day-history-notes';notes.textContent='Notes : '+session.notes;card.append(notes);}
+   detail.append(card);
+  });
+  detail.append(back);
+  top.hidden=true;intro.hidden=true;grid.hidden=true;runningToggle.hidden=true;activityLinks.hidden=true;sheet.querySelector('.month-picker-footer').hidden=true;sheet.append(detail);
+ }
+ function addHistoryButton(label,entries,type){
+  const button=document.createElement('button');button.type='button';button.className='month-day-history-button';button.textContent=label;button.onclick=()=>showDayHistory(entries,type);activityLinks.append(button);
+ }
+ if(dayWorkouts.length)addHistoryButton(dayWorkouts.length>1?'VOIR LES SÉANCES DE MUSCULATION':'VOIR LA SÉANCE DE MUSCULATION',dayWorkouts,'workout');
+ if(dayRuns.length)addHistoryButton(dayRuns.length>1?'VOIR LES SORTIES RUNNING':'VOIR LA SORTIE RUNNING',dayRuns,'running');
+ if(!dayWorkouts.length&&!dayRuns.length){
+  const emptyButton=document.createElement('button');emptyButton.type='button';emptyButton.className='month-day-history-button';emptyButton.textContent='VOIR LA SÉANCE DU JOUR';
+  emptyButton.onclick=()=>{
+   sheet.classList.add('is-history-view');
+   const detail=document.createElement('div');detail.className='month-day-history-detail';
+   const back=document.createElement('button');back.type='button';back.className='month-day-history-back';back.textContent='← RETOUR AUX OPTIONS';
+   back.onclick=()=>{detail.remove();sheet.classList.remove('is-history-view');activityLinks.hidden=false;top.hidden=false;intro.hidden=false;grid.hidden=false;runningToggle.hidden=false;sheet.querySelector('.month-picker-footer')?.removeAttribute('hidden');};
+   const message=document.createElement('p');message.className='month-day-history-empty';message.textContent='Aucune activité enregistrée à cette date.';
+   detail.append(back,message);activityLinks.hidden=true;top.hidden=true;intro.hidden=true;grid.hidden=true;runningToggle.hidden=true;sheet.querySelector('.month-picker-footer').hidden=true;sheet.append(detail);
+  };
+  activityLinks.append(emptyButton);
+ }
+ activityLinks.setAttribute('aria-label','Activités enregistrées ce jour');
+ const footer=document.createElement('div');footer.className='month-picker-footer';
+ const clear=document.createElement('button');clear.type='button';clear.className='month-picker-clear';clear.textContent='Effacer la journée';
+ clear.onclick=()=>{
+  // Les séances enregistrées s'affichent aussi sur le calendrier : pour un jour vierge, il faut les supprimer.
+  const recorded=history.filter(session=>historyDateKey(session.date)===key);
+  if(recorded.length){
+   if(!confirm((recorded.length>1?'Ce jour contient '+recorded.length+' séances enregistrées. Les':'Ce jour contient une séance enregistrée. La')+' supprimer définitivement ?'))return;
+   const before=history;history=history.filter(session=>!recorded.includes(session));
+   if(!persist()){history=before;return;}
+   renderHistory();
+  }
+  current.session='';current.running=false;current.label='';
+  if(!saveMonthAssignment(key,current))return;
+  if(findBath(key))saveBath(key,null);
+  closeMonthSessionPicker();updateHomePanel();
+ };
+ footer.append(clear);
+ overlay.classList.add('is-day');sheet.append(top,intro,grid,runningToggle,runFields,bathBox(key));
+ dayWorkouts.forEach(({session})=>{
+  const tag=document.createElement('label');tag.className='sess-note-label';tag.textContent='NOTE · '+String(session.title||'Séance').split(' · ')[0].toUpperCase();
+  const area=document.createElement('textarea');area.className='sess-note';area.rows=2;area.placeholder='Écrire une note sur cette séance';area.value=session.notes||'';area.setAttribute('aria-label',tag.textContent);
+  area.onchange=()=>{session.notes=area.value.trim();if(persist())renderHistory()};
+  sheet.append(tag,area);
+ });if(activityLinks.childElementCount)sheet.append(activityLinks);sheet.append(footer);overlay.append(sheet);document.body.append(overlay);monthPickerOverlay=overlay;
+ updateRunningToggleState();
+ const first=grid.querySelector('button');if(first)first.focus({preventScroll:true});
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&monthPickerOverlay)closeMonthSessionPicker();});
+// Bouton « Séance du jour » : ouvre l'aperçu de la séance prévue au calendrier, sinon le choix du jour.
+function todayPlan(){
+ const key=homeDateKey(new Date()),a=readMonthAssignment(homeAssignments[key]);
+ const done=(history||[]).some(s=>historyDateKey(s.date)===key&&!isRecordedRunningSession(s));
+ const value=a.session||(a.running?'RUNNING':'');
+ const name=value==='Repos'?'REPOS':value?monthSessionLabel(value):'';
+ return {key,value,name,done};
+}
+// Sans séance planifiée : la suivante dans l'ordre du programme en cours.
+function nextSession(){
+ const program=currentProgram();if(!program)return null;
+ const name=k=>removeWeekdayLabels(DATA.p[k][0]).toUpperCase(),done=h=>removeWeekdayLabels(String(h.title||'').replace(' · '+program.name,'')).toUpperCase();
+ const last=[...(history||[])].filter(h=>!isRecordedRunningSession(h)).sort((x,y)=>(historyDateKey(y.date)+(y.time||'')).localeCompare(historyDateKey(x.date)+(x.time||''))).find(h=>program.sessions.some(k=>name(k)===done(h)));
+ const at=last?program.sessions.findIndex(k=>name(k)===done(last)):-1;
+ return program.sessions[(at+1)%program.sessions.length];
+}
+function renderToday(){
+ const b=$('todayStart');if(!b)return;const t=todayPlan(),held=suspended();
+ let other=$('todayOther');
+ if(!other){other=document.createElement('button');other.type='button';other.id='todayOther';other.textContent='Choisir une autre séance';b.after(other)}
+ other.hidden=true;
+ other.onclick=()=>openMonthSessionPicker(todayPlan().key,new Date());
+ if(held){b.textContent='REPRENDRE LA SÉANCE · '+(held.selected==='RUNNING'?'RUNNING':removeWeekdayLabels(DATA.p[held.selected][0]).toUpperCase());b.onclick=resumeSession;return}
+ if(t.done||t.value==='Repos'){b.textContent=t.done?'SÉANCE DU JOUR FAITE ✓':'AUJOURD’HUI : REPOS';b.onclick=()=>openMonthSessionPicker(t.key,new Date());return}
+ const program=currentProgram();
+ if(!program&&!t.value){b.textContent='+ AJOUTER MON PROGRAMME';b.onclick=()=>{setView('training');window.heritagePrograms.open()};return}
+ const key=!t.value?nextSession():t.value==='RUNNING'?'RUNNING':DATA.p[t.value]?t.value:program?.sessions.find(k=>removeWeekdayLabels(DATA.p[k][0]).toUpperCase().startsWith(t.value));
+ if(!key){b.textContent='SÉANCE DU JOUR · '+t.name;b.onclick=()=>openMonthSessionPicker(t.key,new Date());return}
+ b.textContent='▶ DÉMARRER · '+(key==='RUNNING'?'RUNNING':removeWeekdayLabels(DATA.p[key][0]).toUpperCase());
+ other.hidden=false;
+ b.onclick=()=>{setView('training');if(document.body.classList.contains('session-selected'))return;window.heritageStart(key)};
+}
+function renderHomeMonth(){
+ renderToday();
+ const grid=$('homeWeekGrid');if(!grid)return;grid.replaceChildren();
+ const y=homeMonthCursor.getFullYear(),m=homeMonthCursor.getMonth();
+ $('homeWeekRange').textContent=new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const first=new Date(y,m,1),offset=(first.getDay()+6)%7,start=new Date(y,m,1-offset);
+ const today=homeDateKey(new Date());
+ // Le mois s'arrête à la fin de la semaine qui contient son dernier jour.
+ const cellCount=Math.ceil((offset+new Date(y,m+1,0).getDate())/7)*7;
+ for(let i=0;i<cellCount;i++){
+  const d=new Date(start);d.setDate(start.getDate()+i);const key=homeDateKey(d);
+  const assignment=readMonthAssignment(homeAssignments[key]);
+  const recorded=(history||[]).filter(session=>historyDateKey(session.date)===key);
+  const runningRecords=recorded.filter(isRecordedRunningSession);
+  const workoutRecords=recorded.filter(session=>!isRecordedRunningSession(session));
+  const recordedNames=workoutRecords.map(session=>monthCalendarWorkoutLabel(session.title||session.name||'Séance')).filter(Boolean);
+  const runningDone=runningRecords.length>0;
+  const sessionName=assignment.session?monthSessionLabel(assignment.session):'';
+  const recordedWorkout=recordedNames.find(name=>name!=='Repos');
+  // Une de mes séances effectuée s'affiche sous son titre, même si autre chose était prévu.
+  const ownDone=workoutRecords.filter(session=>String(session.title||'').endsWith(' · Ma séance')).map(session=>monthCalendarWorkoutLabel(session.title)).pop();
+  const primarySession=ownDone||sessionName||recordedWorkout||'';
+  const hasWorkout=!!primarySession&&primarySession!=='Repos';
+  const isRest=assignment.session==='Repos';
+  const showRunningDot=runningDone||((isRest||hasWorkout)&&!!assignment.running);
+  const showRunningLabel=!isRest&&!hasWorkout&&!!assignment.running&&!runningDone;
+  const shown=hasWorkout&&assignment.label?assignment.label:primarySession;
+  const activities=[...(shown?[shown]:[]),...(showRunningLabel?['RUNNING']:[])];
+  const cell=document.createElement('button');cell.type='button';cell.className='home-week-day home-month-day'+(d.getMonth()!==m?' is-outside':'')+(key===today?' is-today':'')+(activities.length?' has-workout':'')+(isRest?' is-rest':'')+(showRunningLabel?' has-running':'')+(showRunningDot?' running-done':'');
+  cell.setAttribute('aria-label',d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+(activities.length?' : '+activities.join(', '):' : aucune séance')+(showRunningDot?' ; course effectuée':''));
+  const num=document.createElement('strong');num.className='month-day-number';num.textContent=d.getDate();
+  const content=document.createElement('span');content.className='month-day-activities';
+  activities.forEach(name=>{const item=document.createElement('span');item.className='month-day-activity'+(name==='RUNNING'?' is-running-label':'')+(name==='Repos'?' is-rest-label':'');item.textContent=name;content.append(item);});
+  const plus=document.createElement('span');plus.className='month-day-add';plus.setAttribute('aria-hidden','true');plus.textContent='+';
+  cell.append(num,content,plus);
+  if(findBath(key)){const flake=document.createElement('span');flake.className='month-day-bath';flake.setAttribute('aria-hidden','true');flake.innerHTML='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#4db5ff" stroke-width="2.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg>';cell.append(flake);cell.setAttribute('aria-label',cell.getAttribute('aria-label')+' ; bain froid')}
+  if(showRunningDot){cell.setAttribute('data-running-done','true');const dot=document.createElement('span');dot.className='month-day-running-dot is-done';dot.setAttribute('aria-label','Running effectué');cell.append(dot);}
+  cell.onclick=()=>openMonthSessionPicker(key,d);
+  cell.dataset.date=key;
+  grid.append(cell);
+ }
+ window.heritageCycles?.decorate(grid,history||[],PROGRAMS,y+'-'+String(m+1).padStart(2,'0'),renderHomeMonth);
+}
+// Nouveau mois pendant que l'app était en arrière-plan : le calendrier suit.
+let seenMonth=todayISO().slice(0,7);
+function followMonth(){const now=todayISO().slice(0,7);if(now!==seenMonth){seenMonth=now;const d=new Date();homeMonthCursor=new Date(d.getFullYear(),d.getMonth(),1)}renderHomeMonth()}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')followMonth()});
+$('homeMonthPrev').onclick=()=>{homeMonthCursor.setMonth(homeMonthCursor.getMonth()-1);renderHomeMonth()};
+$('homeMonthNext').onclick=()=>{homeMonthCursor.setMonth(homeMonthCursor.getMonth()+1);renderHomeMonth()};
+// Balayage du calendrier : vers la gauche = mois suivant, vers la droite = mois précédent.
+(()=>{
+ const zone=$('homeWeek');let x=0,y=0,tracking=false,swipedAt=0;
+ zone.style.touchAction='pan-y';
+ zone.addEventListener('touchstart',e=>{tracking=e.touches.length===1;if(tracking){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});
+ zone.addEventListener('touchcancel',()=>{tracking=false},{passive:true});
+ zone.addEventListener('touchend',e=>{
+  if(!tracking)return;tracking=false;
+  const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.5)return;
+  swipedAt=Date.now();
+  $(dx<0?'homeMonthNext':'homeMonthPrev').click();
+  const grid=zone.querySelector('.home-month-weekdays')?.nextElementSibling;
+  grid?.animate?.([{transform:'translateX('+(dx<0?36:-36)+'px)',opacity:.2},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'});
+ },{passive:true});
+ // Un balayage ne doit pas ouvrir le jour sur lequel le doigt s'est posé.
+ zone.addEventListener('click',e=>{if(e.target.closest('.home-month-day')&&Date.now()-swipedAt<400){e.preventDefault();e.stopPropagation()}},true);
+})();
+function updateHomePanel(){
+ renderHomeMonth();
+ const w=DATA.p[selected];if(selected==='RUNNING'||!w){$('homeSessionName').textContent='RUNNING';$('homeSessionMeta').textContent='Course à pied · distance · temps · allure';}else{$('homeSessionName').textContent=removeWeekdayLabels(w[0]);$('homeSessionMeta').textContent=sessionPosition(selected);}$('homeSessions').textContent=history.length;$('homeRecords').textContent=new Set(history.flatMap(s=>(s.items||[]).filter(x=>Number.isFinite(numericValue(x.load))).map(x=>x.name))).size;const homeChanges=[...new Set(history.flatMap(s=>(s.items||[]).map(x=>x.name)))].map(name=>{const entries=exerciseHistory(name).filter(x=>Number.isFinite(x.load));return entries.length>1&&entries[0].load>0?((entries[entries.length-1].load-entries[0].load)/entries[0].load)*100:null}).filter(x=>x!==null);const homeAvg=homeChanges.length?homeChanges.reduce((a,b)=>a+b,0)/homeChanges.length:0;$('homeProgress').textContent=homeChanges.length?(homeAvg>=0?'+':'')+Math.round(homeAvg)+' %':'—';}
+ $('homeStart').onclick=$('homeStartCta').onclick=()=>{const go=()=>{sessionInProgress=true;workoutSlideIndex=0;persistSessionPosition();setView('training');document.body.classList.add('session-selected');renderWorkout();};if(selected!=='RUNNING'&&window.heritageGym)window.heritageGym.ask(selected,go);else go()};
+ $('openHistory').onclick=()=>setView('history');
+ $('homeProgram').onclick=()=>setView('training');$('homeProgressLink').onclick=()=>setView('progression');
+ let progressTab='general';
+ document.querySelectorAll('.progress-tab').forEach(button=>button.addEventListener('click',()=>{progressTab=button.dataset.progressTab;document.body.dataset.progressTab=progressTab;document.querySelectorAll('.progress-tab').forEach(b=>b.classList.toggle('active',b===button));}));
+ document.body.dataset.progressTab='general';
+ window.heritageSession={running:()=>selected==='RUNNING',suspend:suspendSession,cancel:cancelSession,finish:()=>$('save').click(),changeGym:()=>window.heritageGym.ask(selected,()=>{saveWorkoutDraft();renderWorkout()},'VALIDER')};
+ $('sessionBack').onclick=()=>{if(![...$('exercises').querySelectorAll('.entry-set-row input')].some(i=>i.type==='checkbox'?i.checked:i.value!==''))window.heritageEnd?.cancel(selected);sessionInProgress=false;workoutSlideIndex=0;try{localStorage.removeItem(SESSION_STATE_KEY)}catch(e){}document.body.classList.remove('session-selected');renderDays();setView('training');};
+ function setView(view,animate=true){
+ document.body.dataset.view=view;
+ if(animate){
+  const main=document.querySelector('main');
+  if(main){
+   main.classList.remove('view-enter');
+   void main.offsetWidth;
+   main.classList.add('view-enter');
+  }
+ }
+ if(view==="training"){
+   document.body.classList.toggle("session-selected",sessionInProgress);
+   if(sessionInProgress){
+    requestAnimationFrame(()=>{const track=$("exerciseTrack"),slide=track?.children[workoutSlideIndex];if(track&&slide)track.scrollTo({left:slide.offsetLeft-track.offsetLeft,behavior:"auto"});});
+   }
+  }
+ document.querySelectorAll('.nav-item').forEach(button=>{
+  const active=button.dataset.view===view;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-current',active?'page':'false');
+ });
+ if(sessionInProgress)persistSessionPosition();if(view==='home')updateHomePanel();window.scrollTo(0,0);const content=document.querySelector('main');if(content)content.scrollTop=0;
+}
+document.querySelectorAll('.nav-item').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.view)));
+document.body.dataset.view='home';updateHomePanel();
+
+})().catch(e=>{console.error(e);alert('Erreur de chargement des données. Ouvre le site via HTTPS dans un navigateur récent.')});
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker indisponible", err)));
+}
+</script>
+<script>
+(function(){
+  document.addEventListener('gesturestart',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('gesturechange',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault();},{passive:false});
+})();
+</script>
+<script src="./heritage-pages.js?v=10"></script>
+<script src="./heritage-body.js?v=3" defer></script>
+<script src="./heritage-myprograms.js?v=1" defer></script>
+<script defer src="./heritage-session-text.js?v=1"></script>
+<script src="./heritage-scrub.js?v=1"></script>
+<script src="./heritage-muscles.js?v=9" defer></script>
+<script src="./heritage-stats.js?v=10" defer></script>
+<script src="./heritage-gym.js?v=8" defer></script>
+<script src="./heritage-custom.js?v=7" defer></script>
+<script src="./heritage-end.js?v=8" defer></script>
+<script src="./heritage-guide.js?v=3" defer></script>
+<script src="./heritage-screen.js?v=1"></script>
+<!-- HÉRITAGE calendar running update -->
+<link rel="stylesheet" href="./heritage-harmony.css?v=12">
+</body>
+</html>

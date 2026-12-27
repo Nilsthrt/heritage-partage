@@ -1,0 +1,20 @@
+{
+  "name": "HÉRITAGE — Training System",
+  "short_name": "HÉRITAGE",
+  "description": "Ton programme. Ta progression. Ta discipline.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050d2b",
+  "theme_color": "#050d2b",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

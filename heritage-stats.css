@@ -1,0 +1,136 @@
+.progress-tabs{grid-template-columns:repeat(4,1fr)!important}
+#openStats{border:0;border-radius:9px;padding:11px 2px;background:transparent;color:#f5f8fc;font-size:13px;font-weight:800}
+.stats-filters{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+.stats-filters select{width:100%;min-width:0;height:38px;margin:0;border:0;border-radius:11px;background:rgba(255,255,255,.07);color:#fff;font-size:13px;font-weight:700;padding:0 8px}
+.stats-page{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.stats-page h3{margin:0;font-size:14px;color:#fff}
+.stats-page p{margin:0}
+.stats-empty{margin:auto!important;text-align:center;color:#8fa3bf;font-size:13px;max-width:280px}
+.stats-hint{font-size:11px;color:#7f93af;text-align:center}
+.stats-big{font-size:24px;font-weight:900;color:#fff}
+.stats-state{padding:14px;border-radius:16px;background:rgba(255,255,255,.06);border-left:4px solid #f4f7fb}
+.stats-state.up{border-left-color:#2f7de1}
+.stats-state.down{border-left-color:#e63946}
+.stats-state strong{display:block;font-size:21px;color:#fff}
+.stats-state p{margin-top:4px;font-size:12px;color:#aebdd0}
+.stats-alert{padding:9px 12px;border-radius:12px;background:rgba(230,57,70,.16);color:#ff9aa2;font-size:12px;font-weight:700}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats-grid div,.stats-best{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.stats-page small{font-size:10px;letter-spacing:.1em;color:#7f93af}
+.stats-page b{color:#fff;font-size:17px}
+.stats-page em{font-size:11px;font-style:normal;color:#aebdd0}
+.stats-chart{flex:1;min-height:120px}
+.stats-chart svg{display:block;width:100%;height:100%}
+.stats-chart .grid{stroke:rgba(177,199,226,.14)}
+.stats-chart text{fill:#7f93af;font-size:10px}
+.stats-chart .line{fill:none;stroke:#f4f7fb;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.stats-chart .dot{fill:#4ea2ff}
+.stats-chart .bar{fill:#2f7de1}
+.stats-chart .bar.is-last{fill:#e63946}
+.stats-rows{display:flex;flex-direction:column;gap:8px}
+.stats-row{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.stats-row b{font-size:13px}
+.stats-row strong{font-size:13px;color:#fff}
+.stats-row i{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.stats-row i span{display:block;height:100%;background:#2f7de1}
+.stats-row i span.is-down{background:#e63946}
+.stats-row small{grid-column:1/-1;letter-spacing:0}
+.stats-row.is-thin{opacity:.65}
+.body-screen.stats-screen .body-ranges{flex:0 0 auto}
+@media(max-height:700px){.stats-filters select{height:30px}.stats-state{padding:8px 10px}.stats-state strong{font-size:16px}.stats-state p,.stats-alert{font-size:10px}.stats-grid{gap:5px}.stats-grid div,.stats-best{padding:5px 9px;gap:0}.stats-page b{font-size:13px}.stats-page{gap:5px}.stats-big{font-size:17px}.stats-rows{gap:4px}.stats-row{padding:4px 9px;gap:2px 8px}.stats-row i{height:4px}}
+
+/* Corps : silhouettes face et dos */
+.body-screen.stats-screen .body-tabs button{letter-spacing:0;font-size:11px}
+.body-figure{flex:1;min-height:0}
+.body-figure svg{display:block;width:100%;height:100%}
+.body-figure .skin{fill:#111f36}
+.body-figure .muscle{stroke:#020b18;stroke-width:.8;cursor:pointer}
+.body-figure .muscle.is-on{stroke:#fff;stroke-width:1.3}
+.body-figure text{fill:#7f93af;font-size:9px;font-weight:800;letter-spacing:.2em}
+.muscle-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:3px 10px;font-size:10px;color:#8fa3bf}
+.muscle-legend i{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:2px}
+.muscle-info{display:grid;grid-template-columns:1fr auto;align-content:center;gap:2px 8px;min-height:66px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06)}
+.muscle-info strong{font-size:13px;color:#fff}
+.muscle-info p{grid-column:1/-1;font-size:11px;color:#aebdd0}
+@media(max-height:700px){.muscle-info{min-height:44px;padding:4px 9px}.muscle-info p{font-size:9px}.muscle-legend{font-size:9px}}
+
+/* Aperçu dans Progression */
+#statsInline{display:none;flex-direction:column;gap:8px;margin-top:10px;overflow:hidden}
+body[data-view="progression"][data-progress-tab="general"] #statsInline{display:flex}
+#statsInline .stats-state{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto;width:100%;margin:0;padding:9px 12px;border-width:0 0 0 4px;border-style:solid;border-color:#f4f7fb;color:#f4f7fb;text-align:left}
+#statsInline .stats-state.up{border-left-color:#2f7de1}
+#statsInline .stats-state.down{border-left-color:#e63946}
+#statsInline .stats-state strong{font-size:14px}
+#statsInline .stats-state span{font-size:12px;color:#aebdd0}
+.inline-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.inline-tile{display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;padding:8px;border-radius:14px;background:rgba(255,255,255,.06)}
+.inline-tile button{margin:0;padding:0;min-height:0;border:0;background:none;color:#8fa3bf;font-size:10px;font-weight:800;letter-spacing:.08em;text-align:left}
+.inline-tile p{margin:auto;font-size:11px;color:#8fa3bf;text-align:center}
+.inline-tile .stats-chart{min-height:0}
+.inline-tile button.inline-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#statsInline.is-low{gap:5px;margin-top:6px}
+#statsInline.is-low .stats-state{padding:5px 10px}
+#statsInline.is-low .inline-tile{padding:5px;gap:2px}
+
+/* Transitions des statistiques */
+.st-enter>*{animation:st-in .4s cubic-bezier(.22,.8,.24,1) backwards}
+.st-enter>:nth-child(2){animation-delay:.05s}.st-enter>:nth-child(3){animation-delay:.1s}.st-enter>:nth-child(4){animation-delay:.15s}.st-enter>:nth-child(n+5){animation-delay:.2s}
+@keyframes st-in{from{opacity:0;transform:translateY(10px)}}
+.st-enter .stats-row i span{transform-origin:left;animation:st-bar .7s cubic-bezier(.22,.8,.24,1) .15s backwards}
+.st-enter .stats-form-bars i{transform-origin:bottom;animation:st-col .5s cubic-bezier(.22,.8,.24,1) .15s backwards}
+@keyframes st-bar{from{transform:scaleX(0)}}
+@keyframes st-col{from{transform:scaleY(0)}}
+.stats-chart .area{fill:#4ea2ff;opacity:.12}
+.stats-chart .dot.is-record{fill:#f0c53a}
+.stats-legend{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:11px;color:#aebdd0}
+.stats-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+@media(prefers-reduced-motion:reduce){.st-enter *,.st-enter>*{animation:none!important}}
+/* Trois questions */
+html body[data-view="progression"][data-progress-tab="general"] #dashboard .dashboard-grid{display:none!important}
+#statsInline .q-card{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:0 0 auto;width:100%;min-width:0;min-height:0;margin:0;padding:12px 14px;text-align:left;border:0;border-radius:18px;background:rgba(255,255,255,.06);color:#fff;font:inherit;overflow:hidden;animation:st-in .4s cubic-bezier(.22,.8,.24,1) backwards}
+#statsInline .q-card small{font-size:10px;font-weight:800;letter-spacing:.08em;color:#8fa3bf;white-space:nowrap}
+#statsInline .q-card strong{font-size:22px;line-height:1.15;white-space:nowrap}
+#statsInline .q-card>span{font-size:12px;color:#aebdd0}
+#statsInline strong.up,#statsInline b.up{color:#3fcf72}
+#statsInline strong.down,#statsInline b.down{color:#ff6b76}
+#statsInline .q-split{display:flex;gap:3px;height:9px;margin-top:4px;border-radius:6px;overflow:hidden}
+#statsInline .q-split i{background:#8fa3bf}
+#statsInline .q-split i.up,#statsInline .q-dots i.up{background:#3fcf72}
+#statsInline .q-split i.down,#statsInline .q-dots i.down{background:#e63946}
+#statsInline .q-legend{display:flex;justify-content:space-between;font-size:11px}
+#statsInline .q-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}
+#statsInline .q-pair strong{font-size:17px}
+#statsInline .q-bars{display:flex;align-items:flex-end;gap:5px;height:38px;margin-top:auto}
+#statsInline .q-bars span{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center;gap:1px}
+#statsInline .q-bars i{display:block;width:100%;border-radius:4px;background:#1f5fd0}
+#statsInline .q-bars em{font-style:normal;font-size:10px;color:#8fa3bf}
+#statsInline .q-dots{display:flex;align-items:center;gap:4px;height:38px;margin-top:auto}
+#statsInline .q-dots i{width:13px;max-width:13px;flex:1;aspect-ratio:1;border-radius:50%;background:#8fa3bf}
+#statsInline .q-muscles{flex:1 1 0}
+#statsInline .q-muscles .body-figure{flex:1;min-height:0;margin:0;pointer-events:none}
+#statsInline .q-muscles svg{display:block;width:100%;height:100%}
+#statsInline.is-low{gap:6px}
+#statsInline.is-low .q-card{padding:7px 10px;gap:2px}
+#statsInline.is-low .q-card strong{font-size:16px}
+#statsInline.is-low .q-bars,#statsInline.is-low .q-dots,#statsInline.is-low .q-legend{display:none}
+html body[data-view="progression"][data-progress-tab="general"] #openBody{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important}
+.body-screen .q-row{display:grid;grid-template-columns:1fr auto;gap:3px 10px;flex:none;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);text-align:left;font-size:13px;letter-spacing:0}
+.body-screen .q-row b{font-size:13px}
+.body-screen .q-row span{text-align:right;font-weight:800}
+.body-screen .q-row em{grid-column:1/-1;font-style:normal;font-size:12px;color:#aebdd0}
+.body-screen .q-row em.up{color:#3fcf72}
+.body-screen .q-row em.down{color:#ff6b76}
+.body-screen .q-pager{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:auto;font-size:12px;color:#8fa3bf}
+.body-screen .q-pager button{width:44px;height:34px;font-size:22px}
+@media(max-height:700px){.body-screen .q-row{padding:5px 10px;gap:0 10px}}
+
+/* Corps humain : choix de la période */
+.muscle-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;flex:none;font-size:14px;color:#fff}
+.body-screen .muscle-nav button{height:34px;font-size:24px;border-radius:11px;background:rgba(255,255,255,.07)}
+
+/* Forme et note de séance */
+.body-screen .form-chart .bubble{fill:rgba(111,168,245,.35);stroke:#6fa8f5}
+.body-screen .q-row span.up{color:#3fcf72}
+.body-screen .q-row span.down{color:#ff6b76}
+.body-screen .form-chart~.q-row{padding-top:7px;padding-bottom:7px}
+#statsInline{margin-bottom:8px}

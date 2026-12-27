@@ -1,0 +1,183 @@
+/* HÉRITAGE — une seule grammaire visuelle : titres, retours, onglets, listes, boutons. */
+
+/* 1. Titres : même taille, même casse, alignés à gauche */
+html body :is(#dayPicker,#dashboard,#profilePanel) > h2,
+html body .body-screen .body-head h2,
+html body .program-heading h3{font-size:22px!important;font-weight:800!important;letter-spacing:.03em!important;line-height:1.15!important;text-transform:uppercase!important;text-align:left!important}
+html body .program-heading h3{margin:0!important}
+
+/* 2. Retour : le même rond partout */
+html body :is(.body-back,.program-back){width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:0!important;display:grid!important;place-items:center;border:1px solid rgba(255,255,255,.14)!important;border-radius:50%!important;background:transparent!important;color:#f4f7fb!important;font-size:24px!important;line-height:1!important}
+html body .body-screen .body-head{display:grid!important;grid-template-columns:40px 1fr auto;align-items:center;gap:12px}
+
+/* 3. Onglets et filtres : un seul modèle */
+html body :is(.progress-tabs,.body-tabs,.body-ranges){border:0!important;border-radius:13px!important;background:rgba(255,255,255,.06)!important}
+html body :is(.progress-tabs,.body-tabs,.body-ranges) button{border:0!important;border-radius:10px!important;font-weight:800!important}
+html body :is(.progress-tabs,.body-tabs,.body-ranges) button:not(.active,.is-on){background:transparent!important;color:#8fa3bf!important}
+html body :is(.progress-tabs,.body-tabs,.body-ranges) button:is(.active,.is-on){background:#f4f7fb!important;color:#071224!important}
+html body #guideTabs button{border-radius:10px}
+html body #guideTabs button:not(.is-on){border-color:transparent;background:rgba(255,255,255,.06);color:#8fa3bf}
+
+/* 4. Listes : une ligne, un trait */
+html body #days .day:is(.program-card,.program-session),
+html body #personalRecords .record-item{margin:0!important;padding:0 4px!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body #days .day:is(.program-card,.program-session){min-height:52px!important}
+html body #days .day.program-session > :first-child{font-size:17px!important;letter-spacing:.04em!important;line-height:1.25!important}
+html body #personalRecords{gap:0!important}
+html body #personalRecords .record-item{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body #personalRecords .record-item span{font-size:13px!important}
+html body #personalRecords .record-item strong{font-size:15px!important}
+
+/* 5. Cartes : même surface, sans contour */
+html body #dashboard .stat,
+html body #dashboard .progress-wrap{border:0!important;box-shadow:none!important}
+html body #dashboard .progress-wrap{background:none!important;padding-left:0!important;padding-right:0!important}
+
+/* 6. Boutons secondaires : contour discret, le blanc reste réservé à l'action principale */
+html body #profilePanel button.secondary{min-height:46px;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;background:transparent!important;box-shadow:none!important}
+/* Détails */
+html body .program-heading .program-back{flex:0 0 40px!important;max-width:40px!important}
+html body #days .day.program-session *:first-child{font-size:17px!important;letter-spacing:.04em!important;line-height:1.25!important}
+html body #dashboard .stat-label{font-size:11px!important;line-height:1.25!important}
+html body #dashboard .stat-value{font-size:20px!important}
+html body #dashboard .progress-wrap > h3{display:none}
+html body #openBody{min-height:42px;font-size:11px}
+html body[data-view="training"] #days .day.program-card{min-height:46px!important}
+html body[data-view="training"] #days{gap:0!important}
+html body[data-view="training"] #days .day.program-card{margin:0!important;padding-top:0!important;padding-bottom:0!important;height:auto!important}
+html body[data-view="training"] .programs-banner{max-height:104px;object-fit:cover}
+/* Priorité sur les anciennes feuilles */
+html body #dayPicker #days#days .day.program-session strong{font-size:18px!important;letter-spacing:.05em!important;white-space:normal}
+html body[data-view="training"] #dayPicker #days#days{gap:0!important;row-gap:0!important}
+html body[data-view="training"] #dayPicker #days#days .day.program-card{min-height:46px!important;height:46px!important}
+html body #dashboard#dashboard .stat .stat-value{font-size:22px!important}
+html body #dayPicker #days#days .day.program-card.program-custom{border:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+@media(max-width:360px){html body .body-screen.stats-screen .body-tabs button{font-size:9px!important;padding:0 1px!important}}
+
+/* Accueil : démarrer, ou choisir autre chose */
+html body:not([data-view="home"]) #todayOther{display:none!important}
+html body[data-view="home"] #homePanel > #todayOther{display:block!important;width:100%;flex:none;margin:2px 0 0;padding:4px;min-height:28px;border:0;background:none;color:#8fa3bf;font-size:12px;font-weight:600}
+html body[data-view="home"] #homePanel > #todayOther[hidden]{display:none!important}
+/* Records : date sous le nom, toute la ligne ouvre la courbe */
+html body #personalRecords .record-item{width:100%;color:#f4f7fb;text-align:left;text-transform:none;letter-spacing:0;opacity:1}
+html body #personalRecords .record-item small{display:block;margin-top:2px;font-size:11px;color:#6f819e}
+/* Progression : plus d'onglet Stats (l'aperçu le remplace), chiffres plus grands */
+html body .progress-tabs #openStats{display:none!important}
+html body .progress-tabs{grid-template-columns:repeat(3,1fr)!important}
+html body #dashboard#dashboard .stat .stat-value{font-size:28px!important}
+html body #dashboard#dashboard .stat .stat-label{font-size:11px!important}
+/* Nom modifiable et notes */
+html body .name-edit{display:inline-grid;place-items:center;width:28px;height:24px;min-height:0;margin:0 0 0 6px;padding:0;border:0;background:none;color:#6f819e;font-size:14px;vertical-align:middle}
+html body .ex-note{display:block;width:100%;flex:none;min-height:34px;margin:8px 0 0;padding:7px 12px;border:1px dashed rgba(255,255,255,.14);border-radius:12px;background:none;color:#f4f7fb;font-size:13px;font-weight:500;text-align:left;text-transform:none;letter-spacing:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html body .ex-note.is-ghost{color:#6f819e;font-style:italic}
+html body .x-card .x-text{width:100%;min-height:42px;margin:0 0 10px;font-size:16px;text-align:left;resize:none}
+html body textarea.sess-note,html body .end-screen textarea.end-note{width:100%;flex:none;min-height:56px;margin:0;padding:9px 12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.05);color:#f4f7fb;font-size:16px;resize:none}
+html body .sess-note-label{display:block;margin:8px 0 4px;color:#8fa3bf;font-size:10px;font-weight:800;letter-spacing:.14em}
+@media(max-height:700px){html body .ex-note{min-height:28px;margin-top:4px;padding:4px 10px;font-size:11px;-webkit-line-clamp:1}html body textarea.sess-note,html body .end-screen textarea.end-note{min-height:40px}}
+html body .exercise-slide-top:has(.name-edit){display:flex;align-items:center;gap:0}
+html body .exercise-slide-top .exercise-title{flex:0 1 auto;min-width:0}
+html body .exercise-slide-top .name-edit{flex:none}
+html body #exercises .exercise-slide-top:has(.name-edit){flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important}
+html body #exercises .exercise-slide-top:has(.name-edit) .exercise-title{width:auto!important}
+/* Chrono très visible ; on change d'exercice en glissant */
+html body #exercises .exercise-nav[hidden]{display:none!important}
+html body #exercises .exercise-slide .rest-inline{padding:6px 10px 10px;border:2px solid transparent}
+html body #exercises .exercise-slide .rest-inline .rest-row{flex-wrap:wrap;justify-content:center}
+html body #exercises .exercise-slide .rest-inline .rest-time{flex:0 0 100%;align-items:center;text-align:center;min-height:0!important}
+html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:clamp(46px,13dvh,108px)!important;font-weight:900;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+html body #exercises .exercise-slide .rest-inline .rest-play{flex:1;width:auto}
+html body #exercises .exercise-slide .rest-inline .rest-reset,html body #exercises .exercise-slide .rest-inline .rest-quick{width:72px}
+html body #exercises .exercise-slide .rest-inline.ending{background:#c62f3b;border-color:#ff7b84}
+html body #exercises .exercise-slide .rest-inline .rest-timer-display.finished{color:#fff}
+@media(max-height:700px){html body #exercises .exercise-slide .rest-inline{padding:2px 8px 4px}html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:40px!important}html body #exercises .exercise-slide .rest-inline button.rest-play,html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{min-height:28px}}
+html body #exercises .exercise-slide .rest-inline{margin-top:4px;padding:2px 8px 6px}
+html body #exercises .exercise-slide .rest-inline small{display:none}
+html body #exercises .exercise-slide .rest-inline .rest-row{gap:4px 8px}
+html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:clamp(46px,12dvh,100px)!important}
+html body #exercises .exercise-slide .rest-inline button.rest-play,html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{min-height:34px}
+html body #exercises .exercise-slide .ex-note{margin-top:4px;min-height:28px;padding:4px 10px;-webkit-line-clamp:1}
+html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[type="text"],html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[inputmode]{height:36px!important;min-height:36px!important}
+html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row td{padding-top:2px!important;padding-bottom:2px!important}
+@media(max-height:700px){html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:40px!important}html body #exercises .exercise-slide .rest-inline button.rest-play,html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{min-height:28px}html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[type="text"],html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[inputmode]{height:24px!important;min-height:24px!important}}
+@media(max-height:700px){html body #exercises .exercise-slide .rest-inline .rest-row{flex-wrap:nowrap;gap:5px}html body #exercises .exercise-slide .rest-inline .rest-time{flex:0 0 auto}html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{width:44px;padding:0}html body #exercises .exercise-slide .program-memo{display:none}html body #exercises .exercise-slide .ex-note{min-height:24px;padding:2px 10px}}
+/* Cycles sur le calendrier */
+html body #homeWeek #cycleLine{display:flex;flex-wrap:wrap;gap:3px 12px;margin:0 2px 8px;font-size:11px;color:#8fa3bf}
+html body #homeWeek #cycleLine span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#f4f7fb}
+html body #homeWeek #cycleLine i{width:14px;height:4px;border-radius:2px}
+html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid > button.home-month-day{overflow:visible}
+html body #homeWeek #homeWeekGrid button.home-month-day i.cycle-band{position:absolute;left:-4px;right:-4px;bottom:1px;height:3px;pointer-events:none}
+html body #homeWeek #homeWeekGrid button.home-month-day i.cycle-band.is-start{left:5px;border-radius:3px 0 0 3px}
+html body #homeWeek #homeWeekGrid button.home-month-day i.cycle-band.is-end{right:5px;border-radius:0 3px 3px 0;height:6px;bottom:0}
+html body #homeWeek #homeWeekGrid button.home-month-day .month-day-add{display:none!important}
+@media(max-height:700px){html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day{padding-bottom:6px!important;gap:0!important}html body #homeWeek #homeWeekGrid button.home-month-day strong{font-size:12px!important}html body #homeWeek #cycleLine{margin-bottom:4px;gap:1px 10px}}
+html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day > .month-day-add{display:none!important}
+@media(max-height:700px){html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day{min-height:36px!important;padding:2px 1px 7px!important}html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day .month-day-number{font-size:11px!important}html body[data-view="home"] #homePanel #homeWeek #homeWeekGrid.home-week-grid > button.home-month-day .month-day-activity{font-size:7px!important;margin:0!important;padding:0!important}}
+html body #homeWeek #homeWeekGrid button.home-month-day{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html body #homeWeek #homeWeekGrid button.home-month-day i.cycle-band.is-stop{right:5px;border-top-right-radius:3px;border-bottom-right-radius:3px}
+html body .x-view .x-card .cycle-choice{display:flex;align-items:center;gap:12px;width:100%;min-height:38px;margin:0 0 6px;padding:0 14px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.04);color:#f4f7fb;font-size:14px;font-weight:600;text-align:left;text-transform:none;letter-spacing:0}
+html body .x-view .x-card .cycle-choice.is-selected{border-color:#f4f7fb}
+html body .x-view .x-card .cycle-choice i{width:16px;height:5px;border-radius:3px;flex:none}
+@media(max-height:700px){html body .x-view .x-card .cycle-choice{min-height:32px;margin-bottom:4px}}
+html body .x-view:has(.cycle-card){z-index:2147483647}
+/* Programmes : la même bannière qu'à l'accueil, au même endroit et à la même taille */
+html body[data-view="training"]:not(.session-selected):has(.programs-banner:not([hidden])) header.brand-header{display:block!important;height:auto!important;min-height:0!important;padding:calc(env(safe-area-inset-top) + 8px) 0 0!important;border:0!important;background:#01162b!important}
+html body[data-view="training"] #dayPicker img.programs-banner{display:none!important}
+/* Écran d'exercice en cartes */
+html body #exercises .exercise-slide .ex-tags{display:flex;flex-wrap:wrap;gap:6px;flex:none;margin:6px 0 0}
+html body #exercises .exercise-slide .ex-tag{padding:3px 7px;border:1px solid #2b3a52;border-radius:6px;color:#aebdd0;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+html body #exercises .exercise-slide .ex-tag.is-load{border-color:#e0344a;color:#ff7b85}
+html body #exercises .exercise-slide .ex-tag.is-tech{border-color:#8a7440;color:#e2c48a}
+html body #exercises .exercise-slide .ex-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);flex:none;margin:8px 0;padding:8px 4px;background:#0c1525;border:1px solid #182438;border-radius:14px;text-align:center}
+html body #exercises .exercise-slide .ex-stats small{display:block;color:#8fa3bf;font-size:9px;font-weight:800;letter-spacing:.1em}
+html body #exercises .exercise-slide .ex-stats strong{display:block;margin-top:3px;color:#f4f7fb;font-size:16px;font-weight:800;line-height:1.15}
+html body #exercises .exercise-slide .ex-stats strong.is-long{font-size:13px}
+html body #exercises .exercise-slide .slide-panel-sets{padding:8px 8px 6px!important;background:#0c1525!important;border:1px solid #182438!important;border-radius:14px!important}
+html body #exercises .exercise-slide .slide-panel-sets .program-memo{display:block;margin:0 4px 4px;color:#e2c48a;font-size:12px}
+html body #exercises .exercise-slide .slide-panel-sets .program-memo:empty{display:none}
+html body #exercises .exercise-slide .rest-inline{border-color:#182438}
+html body #exercises .exercise-slide .rest-inline.ending{border-color:#ff7b84}
+@media(max-height:700px){html body #exercises .exercise-slide .ex-tags{margin-top:2px}html body #exercises .exercise-slide .ex-stats{margin:3px 0;padding:3px 2px}html body #exercises .exercise-slide .ex-stats strong{margin-top:0;font-size:12px}html body #exercises .exercise-slide .ex-stats small{font-size:8px}html body #exercises .exercise-slide .slide-panel-sets{padding:3px 5px!important}}
+html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:clamp(46px,9dvh,84px)!important}
+html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[type="text"],html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[inputmode]{height:34px!important;min-height:34px!important}
+html body #exercises .exercise-slide .entry-set-row td button{height:34px!important;min-height:34px!important}
+html body #exercises .exercise-slide .ex-stats{margin:6px 0;padding:6px 4px}
+html body #exercises .exercise-slide .rest-inline button.rest-play,html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{min-height:32px}
+@media(max-height:700px){html body[data-view="training"].session-selected #exercises .exercise-slide .rest-inline .rest-timer-display{font-size:32px!important}html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[type="text"],html body[data-view="training"].session-selected #exercises .exercise-slide .entry-set-row input[inputmode],html body #exercises .exercise-slide .entry-set-row td button{height:22px!important;min-height:22px!important}html body #exercises .exercise-slide .ex-stats{margin:2px 0;padding:2px}html body #exercises .exercise-slide .rest-inline button.rest-play,html body #exercises .exercise-slide .rest-inline button.rest-reset,html body #exercises .exercise-slide .rest-inline button.rest-quick{min-height:24px}}
+/* Running en cartes */
+html body #exercises .run-screen{display:flex;flex-direction:column;gap:10px;width:100%}
+html body #exercises .run-card{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:14px 10px;background:#0c1525;border:1px solid #182438;border-radius:16px}
+html body #exercises .run-card small,html body #exercises .run-stats small{color:#8fa3bf;font-size:10px;font-weight:800;letter-spacing:.14em}
+html body #exercises .run-value{display:flex;align-items:baseline;justify-content:center;gap:6px;width:100%}
+html body #exercises .run-value input{width:100%;min-width:0;height:44px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#fff;font-size:30px!important;font-weight:900;text-align:center}
+html body #exercises .run-value input::placeholder{color:#3d4b63}
+html body #exercises .run-value em{color:#8fa3bf;font-size:13px;font-style:normal;font-weight:700}
+html body #exercises .run-value em:empty{display:none}
+html body #exercises .run-card.is-main{padding:18px 10px}
+html body #exercises .run-card.is-main input{width:200px;height:84px;font-size:72px!important;line-height:1}
+html body #exercises .run-card.is-main::after{content:"";width:54px;height:3px;border-radius:2px;background:linear-gradient(90deg,#1f5fd0 33%,#fff 33% 66%,#e0344a 66%)}
+html body #exercises .run-duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body #exercises .run-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 4px;background:#0c1525;border:1px solid #182438;border-radius:16px;text-align:center}
+html body #exercises .run-stats strong{display:block;margin-top:3px;font-size:15px;color:#f4f7fb}
+@media(max-height:700px){html body #exercises .run-screen{gap:6px}html body #exercises .run-card,html body #exercises .run-card.is-main{padding:6px}html body #exercises .run-card.is-main input{height:50px;font-size:42px!important}html body #exercises .run-value input{height:32px;font-size:22px!important}html body #exercises .run-stats{padding:5px 2px}}
+html body #homeWeek .home-month-day span.month-day-bath svg{display:block}
+html body #exercises .run-import{width:100%;min-height:40px;border:1px solid #2b3a52;border-radius:12px;background:transparent;color:#f4f7fb;font-size:13px;font-weight:700}
+html body #exercises .run-info{margin:0;text-align:center;font-size:12px;color:#8fa3bf}
+html body #exercises .run-info:empty{display:none}
+html body .stats-form{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:baseline;margin:8px 0;padding:10px 12px;background:#0c1525;border:1px solid #182438;border-radius:14px}
+html body .stats-form small{color:#8fa3bf;font-size:10px;font-weight:800;letter-spacing:.14em}
+html body .stats-form em{font-size:12px;font-style:normal;font-weight:700;color:#f4f7fb}
+html body .stats-form-bars{grid-column:1/-1;display:flex;align-items:flex-end;gap:4px;height:44px}
+html body .stats-form-bars i{flex:1;max-width:18px;border-radius:3px;background:#8fa3bf}
+html body .stats-form-bars i.is-low{background:#e0344a}
+html body .stats-form-bars i.is-high{background:#3fcf72}
+@media(max-height:700px){html body .stats-form{margin:4px 0;padding:6px 10px}html body .stats-form-bars{height:28px}html body #exercises .run-import{min-height:30px}}
+@media(max-width:340px){html body #exercises .run-stats small{letter-spacing:0;white-space:nowrap}}
+/* Fiche du jour : tailles selon la hauteur de l'écran, pour tenir sans jamais être réduite */
+html body .month-picker-overlay.is-day .month-picker-sheet:not(.is-history-view){max-height:100%!important;padding:12px!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .month-session-options{gap:6px!important;margin:8px 0 4px!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .month-session-options .month-session-option:not(.is-custom){min-height:clamp(52px,10dvh,92px)!important;padding:4px!important;gap:3px!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .month-session-option:not(.is-custom) .month-option-icon{width:44px!important;height:clamp(28px,6dvh,54px)!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .month-session-option:not(.is-custom) .month-option-icon svg{width:40px;height:100%}
+html body .month-picker-overlay.is-day .month-picker-sheet :is(.month-running-toggle,.month-day-history-button){min-height:38px!important;padding:6px 10px!important;margin:4px 0!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .month-picker-footer{margin:2px 0 0!important;padding:2px 0!important}
+html body .month-picker-overlay.is-day .month-picker-sheet .run-fields{padding:7px 10px}
